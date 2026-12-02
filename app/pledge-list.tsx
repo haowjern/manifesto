@@ -2,13 +2,14 @@
 
 import { useRef, useState, type ReactNode } from 'react';
 import type { Pledge } from './pledges';
-import { defaultLocale, type Locale, type Messages, type PledgeTranslation } from './i18n/messages';
+import { defaultLocale, type Locale, type Messages, type localizedPledgeText } from './i18n/messages';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { NativeSelect } from './ui/native-select';
 import { Badge } from './ui/badge';
 
-type PledgeRecord = { pledge: Pledge; translation?: PledgeTranslation };
+type LocalizedText = ReturnType<typeof localizedPledgeText>;
+type PledgeRecord = { pledge: Pledge; title: LocalizedText; detail: LocalizedText };
 
 function inline(text: string): ReactNode[] {
   const tokens = /\*\*([^*]+)\*\*|\[([^\]]+)\]\((https:\/\/[^)]+)\)/g;
@@ -29,17 +30,14 @@ function inline(text: string): ReactNode[] {
 function PledgeRow({ record, hidden, messages, locale }: {
   record: PledgeRecord; hidden: boolean; messages: Messages; locale: Locale;
 }) {
-  const { pledge, translation } = record;
-  const title = translation?.title ?? pledge.title;
-  const detail = translation?.detail ?? pledge.detail;
-  const titleLocale = translation?.title ? locale : defaultLocale;
-  const detailLocale = translation?.detail ? locale : defaultLocale;
-  const lines = detail.split('\n').map(line => line.trim()).filter(Boolean);
+  const { pledge, title, detail } = record;
+  const lines = detail.text.split('\n').map(line => line.trim()).filter(Boolean);
   const notes = lines.filter(line => !line.startsWith('- '));
   const timeline = lines.filter(line => line.startsWith('- '));
-  const source = pledge.sources.find(item => item.language === locale)
-    ?? pledge.sources.find(item => item.language === defaultLocale)
-    ?? pledge.sources[0];
+  const sourceLanguage = pledge.sources.find(item => item.language === locale)?.language
+    ?? pledge.sources.find(item => item.language === defaultLocale)?.language
+    ?? pledge.sources[0].language;
+  const sources = pledge.sources.filter(source => source.language === sourceLanguage);
   const assessment = pledge.assessment;
   const assessmentDate = assessment?.asOf && new Intl.DateTimeFormat(locale, {
     dateStyle: 'long', timeZone: 'UTC',
@@ -48,27 +46,31 @@ function PledgeRow({ record, hidden, messages, locale }: {
   return (
     <details id={pledge.id} hidden={hidden}>
       <summary>
-        <span className="title" lang={titleLocale}>{title}</span>
+        <span className="title" lang={title.language}>{title.text}</span>
         <Badge status={pledge.status}>{messages.statuses[pledge.status]}</Badge>
       </summary>
       <div className="detail">
         <p>{messages.author.replace('{party}', pledge.pledgeMaker.name)}</p>
-        <a lang={defaultLocale} hrefLang={source.language} href={source.url}>{source.label}</a>
-        {pledge.deadline && <p><strong>{messages.deadline}:</strong> <span lang={defaultLocale}>{pledge.deadline}</span></p>}
-        {pledge.responsible && <p><strong>{messages.responsible}:</strong> <span lang={defaultLocale}>{pledge.responsible}</span></p>}
-        {pledge.deliveryTest && <p><strong>{messages.deliveryTest}:</strong> <span lang={defaultLocale}>{pledge.deliveryTest}</span></p>}
+        {sources.map(source => (
+          <p key={source.url}>
+            <a lang={defaultLocale} hrefLang={source.language} href={source.url}>{source.label}</a>
+          </p>
+        ))}
+        {pledge.deadline && <p><strong>{messages.deadline}:</strong> <span lang={pledge.language}>{pledge.deadline}</span></p>}
+        {pledge.responsible && <p><strong>{messages.responsible}:</strong> <span lang={pledge.language}>{pledge.responsible}</span></p>}
+        {pledge.deliveryTest && <p><strong>{messages.deliveryTest}:</strong> <span lang={pledge.language}>{pledge.deliveryTest}</span></p>}
         {assessment && (
           <p>
             <strong>{messages.assessment}:</strong> {messages.statuses[assessment.status]}
             {assessmentDate ? ` · ${assessmentDate}` : ` · ${messages.assessmentAtDeadline}`}
-            {' · '}<span lang={defaultLocale}>{assessment.rationale}</span>
+            {' · '}<span lang={pledge.language}>{assessment.rationale}</span>
           </p>
         )}
-        {notes.map((line, index) => <p key={index} lang={detailLocale}>{inline(line)}</p>)}
+        {notes.map((line, index) => <p key={index} lang={detail.language}>{inline(line)}</p>)}
         {timeline.length > 0 && (
           <>
             <h3>{messages.evidence}</h3>
-            <ul lang={detailLocale}>{timeline.map((line, index) => <li key={index}>{inline(line.slice(2))}</li>)}</ul>
+            <ul lang={detail.language}>{timeline.map((line, index) => <li key={index}>{inline(line.slice(2))}</li>)}</ul>
           </>
         )}
         {pledge.status === 'Awaiting review' && <p>{messages.pending}</p>}
@@ -94,8 +96,8 @@ export function PledgeList({ records, messages, locale }: {
   const elections = [...groups.entries()].sort(([, a], [, b]) => b.year - a.year);
   const multipleElections = elections.length > 1;
   const statuses = [...new Set(records.map(({ pledge }) => pledge.status))];
-  const matches = new Set(records.filter(({ pledge, translation }) => {
-    const text = [pledge.title, translation?.title, pledge.election, pledge.year,
+  const matches = new Set(records.filter(({ pledge, title }) => {
+    const text = [pledge.title, title.text, pledge.election, pledge.year,
       pledge.pledgeMaker.name, pledge.pledgedBy, pledge.topicName].join(' ').toLocaleLowerCase(locale);
     return terms.every(term => text.includes(term))
       && (!election || pledge.election === election)

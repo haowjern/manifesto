@@ -2,9 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
+import { defaultLocale } from './i18n/messages';
 
 const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const languageTag = z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/);
 const electionCode = z.custom<`GE${number}`>(
   value => typeof value === 'string' && /^GE[1-9]\d*$/.test(value),
   'Expected an election code such as GE15.',
@@ -32,7 +34,7 @@ const sourceSchema = z.strictObject({
   reference: text,
   label: text,
   url: z.url({ protocol: /^https$/ }),
-  language: z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/),
+  language: languageTag,
 });
 
 const recordSchema = z.strictObject({
@@ -40,6 +42,7 @@ const recordSchema = z.strictObject({
   election: electionCode,
   pledgedBy: slug,
   title: text,
+  language: languageTag.default(defaultLocale),
   topic: slug,
   sources: z.array(sourceSchema).min(1),
   deadline: text.optional(),

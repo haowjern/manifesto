@@ -39,7 +39,7 @@ const english = {
   evidence: 'Evidence timeline',
   pending: 'Evidence review is pending.',
   language: 'Language',
-  scope: 'Coverage includes selected federal campaign pledges.',
+  scope: 'Coverage is based on published federal election manifestos.',
   footerLinks: 'Tracker information and contributions',
   methodology: 'How we rate pledges',
   githubRepository: 'View on GitHub',
@@ -76,6 +76,22 @@ export function localeConfig(locale: Locale): LocaleConfig {
   const config = dictionaries[locale];
   if (!config) throw new Error(`Locale is not enabled: ${locale}`);
   return config;
+}
+
+export function localizedPledgeText(
+  pledge: Pick<Pledge, 'id' | 'title' | 'detail' | 'language'>,
+  locale: Locale,
+  field: keyof PledgeTranslation,
+) {
+  const translation = localeConfig(locale).pledges?.[pledge.id]?.[field];
+  if (translation?.trim()) return { text: translation, language: locale };
+
+  if (pledge.language !== locale) {
+    const english = dictionaries[defaultLocale]?.pledges?.[pledge.id]?.[field];
+    if (english?.trim()) return { text: english, language: defaultLocale };
+  }
+
+  return { text: pledge[field], language: pledge.language };
 }
 
 export function localePath(locale: Locale) {

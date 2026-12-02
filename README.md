@@ -2,7 +2,7 @@
 
 The tracker starts with federal election manifestos. Budgets, laws and government announcements can provide evidence for an existing campaign pledge.
 
-- [GE15 · Pakatan Harapan](ge15-pakatan-harapan.md) indexes 12 selected campaign pledges. One has been assessed.
+- [GE15 · Pakatan Harapan](ge15-pakatan-harapan.md) records the full review of all 39 policy sections of the coalition's English manifesto. The checklist links to each pledge and explains how repeats and overlapping commitments were counted.
 
 [GE14 · Pakatan Harapan’s first 100 days](ge14-first-100-days.md) is archived in the repository while the public tracker focuses on GE15.
 
@@ -32,7 +32,9 @@ The Lighthouse report includes three mobile runs. CI warns when the median perfo
 
 English is currently enabled. The locale registry in [`app/i18n/messages.ts`](app/i18n/messages.ts) also defines Malay (`ms`), Simplified Chinese (`zh-Hans`), and Tamil (`ta`). To enable a language, add a complete `Messages` dictionary and register it under its locale code. Keep the `{count}` and `{total}` placeholders in the result count message.
 
-The build generates a page at the enabled locale’s path, and the header selector lists enabled languages. The root remains the English homepage. Translate pledge titles and notes by ID in the locale config, and add equivalent manifesto editions to the record’s `sources` list. The app prefers a source in the selected language, then English, then the first available source. Identify the language in the link label and explain differences between editions in the record’s notes.
+The build generates a page at the enabled locale’s path, and the header selector lists enabled languages. The root remains the English homepage. Set `language: ms` or the appropriate language tag in the pledge’s front matter when its text is written in a language other than English. Translate pledge titles and notes by ID in the locale config. Each field uses the selected language when available, then English when available, then the text from the pledge record.
+
+Add equivalent manifesto editions to the record’s `sources` list. The app prefers a source in the selected language, then English, then the first available source. Identify the language in the link label and explain differences between editions in the record’s notes.
 
 ## Contribute
 

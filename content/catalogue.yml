@@ -10,10 +10,18 @@ pledgeMakers:
     kind: coalition
 topics:
   agriculture: Agriculture
+  arts-and-sport: Arts and sport
   cost-of-living: Cost of living
+  economy: Economy
   education: Education
+  environment: Environment
+  foreign-affairs: Foreign affairs
   governance: Governance
   health: Health
+  housing: Housing
   infrastructure: Infrastructure
   labour: Labour
+  public-safety: Public safety
+  rights: Rights and equality
   social-protection: Social protection
+  transport: Transport

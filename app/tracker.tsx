@@ -1,15 +1,16 @@
 import Link from 'next/link';
-import { enabledLocales, localeConfig, type Locale } from './i18n/messages';
+import { enabledLocales, localeConfig, localizedPledgeText, type Locale } from './i18n/messages';
 import { pledges } from './pledges';
 import { PledgeList } from './pledge-list';
 import { contributionLinks } from './contribution-links';
 import { LanguageSelector } from './ui/language-selector';
 
 export function Tracker({ locale }: { locale: Locale }) {
-  const { messages, pledges: translations } = localeConfig(locale);
+  const { messages } = localeConfig(locale);
   const records = pledges.map(pledge => ({
     pledge,
-    translation: translations?.[pledge.id],
+    title: localizedPledgeText(pledge, locale, 'title'),
+    detail: localizedPledgeText(pledge, locale, 'detail'),
   }));
   const links = contributionLinks();
 

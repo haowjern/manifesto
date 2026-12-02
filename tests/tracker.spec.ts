@@ -82,6 +82,7 @@ test('shows differing manifesto wording alongside the English edition', async ({
   const pledge = page.locator('details').filter({ hasText: 'Provide free breakfast to all school students' });
   await pledge.locator('summary').click();
   await expect(pledge.getByText(/describes expanded targeted provision/)).toBeVisible();
+  await expect(pledge.getByRole('link', { name: 'Education reform, p. 53 (English)' })).toBeVisible();
   await expect(pledge.getByRole('link', { name: 'Malay edition, p. 13' })).toBeVisible();
   await expect(pledge.getByText('Evidence review is pending.')).toBeVisible();
 });

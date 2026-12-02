@@ -32,7 +32,8 @@ export default function Methodology() {
       <main className="wrap methodology">
         <Link className="return-link" href="/">{messages.backToTracker}</Link>
         <h2>What we cover</h2>
-        <p>We track selected campaign promises from Malaysia’s federal election manifestos. Each pledge identifies who made it. Reviewed pledges also record who was responsible for delivery and what evidence would establish completion.</p>
+        <p>We track independently checkable commitments from Malaysia’s federal election manifestos. Each pledge identifies who made it and cites the original passage. Repeated commitments from the same manifesto share a record. Reviewed pledges also record who was responsible for delivery and what evidence would establish completion.</p>
+        <p>We reviewed all 39 policy sections of Pakatan Harapan’s English GE15 manifesto. See the <a href={`${links.github}/blob/HEAD/ge15-pakatan-harapan.md`}>GE15 manifesto checklist</a> for section-by-section coverage and the counting rules.</p>
         <h2>How we assess delivery</h2>
         <p>We compare dated sources with the original pledge and its deadline. Budgets, laws, and government announcements can provide evidence of progress. Each is assessed according to what it establishes. We rate promises at their deadline, or at the latest review if the deadline is ahead or unspecified, and document later developments in the same timeline.</p>
         <h2>What the ratings mean</h2>

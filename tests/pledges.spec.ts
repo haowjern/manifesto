@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { stringify } from 'yaml';
 import { parsePledge, pledges } from '../app/pledges';
+import { localizedPledgeText } from '../app/i18n/messages';
 
 const sample = {
   id: 'ge15-restore-act',
@@ -31,6 +32,15 @@ test('defaults new records to awaiting review and keeps IDs stable when titles c
   expect(edited.id).toBe(original.id);
   expect(edited.title).not.toBe(original.title);
   expect(edited.status).toBe('Awaiting review');
+  expect(edited.language).toBe('en');
+});
+
+test('falls back to Malay pledge text when the English translation is missing', () => {
+  const fields = { ...sample, title: 'Pulihkan akta', language: 'ms',
+    sources: sample.sources.map(source => ({ ...source, language: 'ms' })) };
+  const pledge = parsePledge(markdown(fields) + 'Catatan untuk ikrar ini.', file);
+  expect(localizedPledgeText(pledge, 'en', 'title')).toEqual({ text: fields.title, language: 'ms' });
+  expect(localizedPledgeText(pledge, 'en', 'detail')).toEqual({ text: pledge.detail, language: 'ms' });
 });
 
 test('rejects invalid catalogue references and mismatched file names', () => {
