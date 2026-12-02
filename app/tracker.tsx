@@ -16,7 +16,7 @@ export function Tracker({ locale }: { locale: Locale }) {
   return (
     <>
       <header>
-        <div className="wrap">
+        <div className="wrap tracker-header">
           <LanguageSelector locale={locale} locales={enabledLocales} label={messages.language} />
           <h1>{messages.title}</h1>
           <p>{messages.description}</p>

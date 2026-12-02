@@ -5,7 +5,7 @@ import type { PledgeStatus } from '../../pledges';
 import { trackerMetadata } from '../../seo';
 
 const { messages } = localeConfig(defaultLocale);
-const description = 'What the Malaysia Pledge Tracker covers, how it assesses campaign promises, and how to flag a correction.';
+const description = 'What OpenManifesto covers, how it assesses campaign promises, and how to flag a correction.';
 
 export const metadata = trackerMetadata(defaultLocale, false, {
   path: '/methodology/',
@@ -45,7 +45,7 @@ export default function Methodology() {
         <p>Include the pledge ID or title, a public source, the date if known, and what the source shows.</p>
         <a className="return-link" href={links.evidence}>{messages.submitEvidence}</a>
         <h2>Reuse and licensing</h2>
-        <p>The app code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Original tracker content uses <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit Malaysia Pledge Tracker contributors, link to the original record and license, and indicate changes. Third-party sources retain their own terms.</p>
+        <p>The app code uses the <a href="https://opensource.org/license/mit">MIT License</a>. Original tracker content uses <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit OpenManifesto contributors, link to the original record and license, and indicate changes. Third-party sources retain their own terms.</p>
       </main>
     </>
   );

@@ -10,14 +10,13 @@ export function LanguageSelector({ locale, locales, label }: {
   const router = useRouter();
 
   return (
-    <label className="language-selector">
-      <span id="language-label">{label}</span>
-      <NativeSelect aria-labelledby="language-label" value={locale} onChange={event => {
+    <div className="language-selector">
+      <NativeSelect aria-label={label} value={locale} onChange={event => {
         const selected = locales.find(language => language === event.target.value);
         if (selected) router.push(localePath(selected));
       }}>
         {locales.map(language => <option key={language} value={language} lang={language}>{localeNames[language]}</option>)}
       </NativeSelect>
-    </label>
+    </div>
   );
 }

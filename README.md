@@ -1,4 +1,4 @@
-# Malaysia federal campaign pledge tracker
+# OpenManifesto
 
 The tracker starts with federal election manifestos. Budgets, laws and government announcements can provide evidence for an existing campaign pledge.
 
@@ -60,6 +60,6 @@ To add an election, register its year and Markdown file in [the election sources
 
 The app code and its technical documentation are licensed under the [MIT License](LICENSE).
 
-Original tracker content, including pledge summaries, ratings, and evidence notes, is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). When reusing it, credit **Malaysia Pledge Tracker contributors**, link to the original record and the license, and indicate any changes.
+Original tracker content, including pledge summaries, ratings, and evidence notes, is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). When reusing it, credit **OpenManifesto contributors**, link to the original record and the license, and indicate any changes. The MIT copyright notice uses the project’s original name.
 
 Third-party material, including manifestos, articles, and documents cited or quoted by the tracker, remains subject to its own terms.

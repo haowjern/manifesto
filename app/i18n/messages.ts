@@ -11,7 +11,7 @@ export const localeNames = {
 export type Locale = keyof typeof localeNames;
 
 const english = {
-  title: 'Malaysia Pledge Tracker',
+  title: 'OpenManifesto',
   description: 'Campaign promises from Malaysia’s federal elections, with sources and evidence of delivery.',
   coverageLabel: 'Tracker coverage',
   indexed: 'indexed',

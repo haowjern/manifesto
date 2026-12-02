@@ -10,7 +10,7 @@ test('serves English by default and shows only enabled languages', async ({ page
   for (const path of ['/', '/en/']) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page).toHaveTitle('Malaysia Pledge Tracker');
+    await expect(page).toHaveTitle('OpenManifesto');
     const language = page.getByRole('combobox', { name: 'Language', exact: true });
     await expect(language).toBeVisible();
     await expect(language).toHaveValue('en');
