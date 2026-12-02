@@ -3,7 +3,8 @@
 The tracker starts with federal election manifestos. Budgets, laws and government announcements can provide evidence for an existing campaign pledge.
 
 - [GE15 · Pakatan Harapan](ge15-pakatan-harapan.md) indexes 12 selected campaign pledges. One has been assessed.
-- [GE14 · Pakatan Harapan’s first 100 days](ge14-first-100-days.md) indexes ten campaign pledges. Four have been assessed.
+
+[GE14 · Pakatan Harapan’s first 100 days](ge14-first-100-days.md) is archived in the repository while the public tracker focuses on GE15.
 
 ## Preview the tracker
 
@@ -41,7 +42,7 @@ The site footer links to the repository and evidence issue form. Local previews 
 
 ## How to update a pledge
 
-1. Add the election year or pledge maker to [`content/catalogue.yml`](content/catalogue.yml) if needed. Reuse a topic from that file whenever it fits. A shared coalition pledge belongs to the coalition. A pledge from a member party’s own manifesto belongs to that party.
+1. Add the election year or pledge maker to [`content/catalogue.yml`](content/catalogue.yml) if needed. Remove `archived: true` to restore an election to the public tracker. Reuse a topic from that file whenever it fits. A shared coalition pledge belongs to the coalition. A pledge from a member party’s own manifesto belongs to that party.
 2. Create one Markdown file per independently assessable promise under `content/pledges/<election>/<pledge-maker>/`. Use the permanent ID as the filename and keep it when editing the title. Record one primary topic and cite the original document, page or item, and language. Keep the source reference if several records come from the same manifesto passage. See an [existing record](content/pledges/ge15/ph/ge15-introduce-a-political-financing-law.md).
 3. Add dated evidence as Markdown bullets with a summary and public links. Distinguish announcements, funding, legal changes and delivery. Identify an agency when it reports its own results. Use the prose above the timeline for source wording or scope notes.
 4. Add a delivery test and an assessment when the evidence has been reviewed. Give the rating a rationale and an assessment date, or use `atDeadline: true` with the pledge’s recorded deadline. Records without an assessment show **Awaiting review**. Keep subsequent developments in the same evidence timeline.

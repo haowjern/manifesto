@@ -5,6 +5,7 @@ import { pledges } from '../app/pledges';
 const electionHeadings = [...new Map(pledges.map(({ election, year }) => [election, year])).entries()]
   .sort(([, a], [, b]) => b - a)
   .map(([election, year]) => `${election} · ${year}`);
+const multipleElections = electionHeadings.length > 1;
 
 test('serves English by default and shows only enabled languages', async ({ page }) => {
   for (const path of ['/', '/en/']) {
@@ -22,11 +23,11 @@ test('serves English by default and shows only enabled languages', async ({ page
   }
 });
 
-test('combines election, status and keyword filters', async ({ page }) => {
+test('combines available filters and shows coverage for each public election', async ({ page }) => {
   await page.goto('/');
   const results = page.getByRole('region', { name: 'Pledge results' });
   await expect(results.getByRole('heading', { level: 2 })).toHaveText(electionHeadings);
-  for (const election of ['GE15', 'GE14']) {
+  for (const election of new Set(pledges.map(pledge => pledge.election))) {
     const records = pledges.filter(pledge => pledge.election === election);
     const assessed = records.filter(pledge => pledge.status !== 'Awaiting review').length;
     const coverage = results.getByRole('region', { name: new RegExp(`^${election}`) })
@@ -39,13 +40,17 @@ test('combines election, status and keyword filters', async ({ page }) => {
   }
   await expect(results.getByText('Restore the Parliamentary Service Act')).toBeVisible();
 
-  await page.getByRole('combobox', { name: 'Election', exact: true }).selectOption('GE14');
-  await expect(results.getByRole('heading', { level: 2 })).toHaveText(['GE14 · 2018']);
-  await expect(results.getByText('Restore the Parliamentary Service Act')).toBeHidden();
-  await page.getByRole('combobox', { name: 'Status', exact: true }).selectOption('Partly met');
-  await page.getByRole('searchbox', { name: 'Search pledges' }).fill('GST');
+  const electionFilter = page.getByRole('combobox', { name: 'Election', exact: true });
+  if (multipleElections) {
+    await electionFilter.selectOption('GE15');
+    await expect(results.getByRole('heading', { level: 2 })).toHaveText(['GE15 · 2022']);
+  } else {
+    await expect(electionFilter).toHaveCount(0);
+  }
+  await page.getByRole('combobox', { name: 'Status', exact: true }).selectOption('Met');
+  await page.getByRole('searchbox', { name: 'Search pledges' }).fill('Restore the Parliamentary Service Act');
   await expect(page.getByText(/^1 of \d+ pledges$/)).toBeVisible();
-  await expect(results.getByText('Abolish GST and take steps to lower living costs')).toBeVisible();
+  await expect(results.getByText('Restore the Parliamentary Service Act')).toBeVisible();
 
   await page.getByRole('searchbox', { name: 'Search pledges' }).fill('no matching pledge');
   await expect(results.getByText('No pledges match your search and filters.')).toBeVisible();
@@ -53,7 +58,7 @@ test('combines election, status and keyword filters', async ({ page }) => {
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page.getByRole('searchbox', { name: 'Search pledges' })).toBeFocused();
   await expect(page.getByRole('searchbox', { name: 'Search pledges' })).toHaveValue('');
-  await expect(page.getByRole('combobox', { name: 'Election', exact: true })).toHaveValue('');
+  if (multipleElections) await expect(electionFilter).toHaveValue('');
   await expect(page.getByRole('combobox', { name: 'Status', exact: true })).toHaveValue('');
   await expect(results.getByText('Restore the Parliamentary Service Act')).toBeVisible();
   await expect(results.getByRole('heading', { level: 2 })).toHaveText(electionHeadings);
@@ -86,22 +91,24 @@ test('can reach the filters and open a pledge with the keyboard', async ({ page 
   const search = page.getByRole('searchbox', { name: 'Search pledges' });
   // Start after any language links in the header.
   await search.focus();
-  await page.keyboard.type('GST');
+  await page.keyboard.type('Restore the Parliamentary Service Act');
   await expect(page.getByText(/^1 of \d+ pledges$/)).toBeVisible();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('combobox', { name: 'Election' })).toBeFocused();
-  await page.keyboard.press('Tab');
+  if (multipleElections) {
+    await expect(page.getByRole('combobox', { name: 'Election' })).toBeFocused();
+    await page.keyboard.press('Tab');
+  }
   await expect(page.getByRole('combobox', { name: 'Status' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Clear filters' })).toBeFocused();
   await page.keyboard.press('Tab');
-  const pledge = page.locator('details').filter({ hasText: 'Abolish GST and take steps to lower living costs' });
+  const pledge = page.locator('details').filter({ hasText: 'Restore the Parliamentary Service Act' });
   await expect(pledge.locator('summary')).toBeFocused();
   await expect(pledge.locator('summary:focus-visible')).toBeVisible();
   await page.keyboard.press('Enter');
   await expect(pledge.getByRole('heading', { name: 'Evidence timeline' })).toBeVisible();
   await page.keyboard.press('Tab');
-  await expect(pledge.getByRole('link', { name: /Buku Harapan/ })).toBeFocused();
+  await expect(pledge.getByRole('link', { name: 'Democratic reform, p. 42 (English)' })).toBeFocused();
 });
 
 test('offers a return link from an unknown page', async ({ page }) => {
@@ -130,13 +137,13 @@ test.describe('narrow touch viewport', () => {
   test('fits the filters and an expanded pledge on screen', async ({ page }) => {
     await page.goto('/');
     const controls = page.locator('.filters input, .filters select');
-    await expect(controls).toHaveCount(3);
+    await expect(controls).toHaveCount(multipleElections ? 3 : 2);
     for (const control of await controls.all()) {
       const bounds = await control.boundingBox();
       expect(bounds?.width).toBeGreaterThanOrEqual(44);
       expect(bounds?.height).toBeGreaterThanOrEqual(44);
     }
-    await page.locator('summary').filter({ hasText: 'Equalise minimum wages nationwide' }).tap();
+    await page.locator('summary').filter({ hasText: 'Restore the Parliamentary Service Act' }).tap();
     await expect(page.getByRole('heading', { name: 'Evidence timeline' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });

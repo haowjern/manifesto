@@ -1,6 +1,9 @@
 elections:
-  GE14: 2018
-  GE15: 2022
+  GE14:
+    year: 2018
+    archived: true
+  GE15:
+    year: 2022
 pledgeMakers:
   ph:
     name: Pakatan Harapan

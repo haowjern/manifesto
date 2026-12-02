@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { stringify } from 'yaml';
 import { parsePledge, pledges } from '../app/pledges';
 
@@ -15,8 +16,11 @@ const sample = {
 const file = sample.id + '.md';
 const markdown = (fields: object) => `---\n${stringify(fields)}---\n`;
 
-test('loads both elections with unique IDs and public manifesto sources', () => {
-  expect(pledges.map(pledge => pledge.election)).toEqual(expect.arrayContaining(['GE14', 'GE15']));
+test('publishes GE15 while retaining the archived GE14 records', () => {
+  expect(pledges.some(pledge => pledge.election === 'GE15')).toBe(true);
+  expect(pledges.some(pledge => pledge.election === 'GE14')).toBe(false);
+  const archived = 'content/pledges/ge14/ph/ge14-abolish-gst-and-take-steps-to-lower-living-costs.md';
+  expect(parsePledge(readFileSync(archived, 'utf8'), archived).status).toBe('Partly met');
   expect(new Set(pledges.map(pledge => pledge.id)).size).toBe(pledges.length);
   expect(pledges.every(pledge => pledge.sources.every(source => source.url.startsWith('https://')))).toBe(true);
 });

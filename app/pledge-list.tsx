@@ -92,6 +92,7 @@ export function PledgeList({ records, messages, locale }: {
     else groups.set(record.pledge.election, { year: record.pledge.year, records: [record] });
   }
   const elections = [...groups.entries()].sort(([, a], [, b]) => b.year - a.year);
+  const multipleElections = elections.length > 1;
   const statuses = [...new Set(records.map(({ pledge }) => pledge.status))];
   const matches = new Set(records.filter(({ pledge, translation }) => {
     const text = [pledge.title, translation?.title, pledge.election, pledge.year,
@@ -113,19 +114,21 @@ export function PledgeList({ records, messages, locale }: {
 
   return (
     <>
-      <div className="filters">
+      <div className={multipleElections ? 'filters' : 'filters filters-single-election'}>
         <label>
           {messages.search}
           <Input ref={searchField} type="search" placeholder={messages.searchPlaceholder}
             value={search} onValueChange={setSearch} />
         </label>
-        <label>
-          <span id="election-label">{messages.election}</span>
-          <NativeSelect aria-labelledby="election-label" value={election} onChange={event => setElection(event.target.value)}>
-            <option value="">{messages.allElections}</option>
-            {elections.map(([value]) => <option key={value}>{value}</option>)}
-          </NativeSelect>
-        </label>
+        {multipleElections && (
+          <label>
+            <span id="election-label">{messages.election}</span>
+            <NativeSelect aria-labelledby="election-label" value={election} onChange={event => setElection(event.target.value)}>
+              <option value="">{messages.allElections}</option>
+              {elections.map(([value]) => <option key={value}>{value}</option>)}
+            </NativeSelect>
+          </label>
+        )}
         <label>
           <span id="status-label">{messages.status}</span>
           <NativeSelect aria-labelledby="status-label" value={status} onChange={event => setStatus(event.target.value)}>

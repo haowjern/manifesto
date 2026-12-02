@@ -11,7 +11,10 @@ const electionCode = z.custom<`GE${number}`>(
 );
 
 const catalogueSchema = z.strictObject({
-  elections: z.record(electionCode, z.number().int().min(1959)),
+  elections: z.record(electionCode, z.strictObject({
+    year: z.number().int().min(1959),
+    archived: z.boolean().default(false),
+  })),
   pledgeMakers: z.record(slug, z.strictObject({
     name: text,
     kind: z.enum(['coalition', 'party', 'candidate']),
@@ -88,7 +91,7 @@ export function parsePledge(content: string, filename: string): Pledge {
 
     return {
       ...entry,
-      year: catalogue.elections[entry.election],
+      year: catalogue.elections[entry.election].year,
       pledgeMaker: catalogue.pledgeMakers[entry.pledgedBy],
       topicName: catalogue.topics[entry.topic],
       status: entry.assessment?.status ?? 'Awaiting review',
@@ -103,10 +106,12 @@ const directory = 'content/pledges';
 const files = readdirSync(directory, { recursive: true, withFileTypes: true })
   .filter(file => file.isFile() && file.name.endsWith('.md'));
 
-export const pledges = files.map(file => {
+const allPledges = files.map(file => {
   const path = join(file.parentPath, file.name);
   return parsePledge(readFileSync(path, 'utf8'), path);
 }).sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, 'en'));
 
-if (!pledges.length) throw new Error('No pledge records found.');
-if (new Set(pledges.map(pledge => pledge.id)).size !== pledges.length) throw new Error('Pledge IDs must be unique.');
+if (new Set(allPledges.map(pledge => pledge.id)).size !== allPledges.length) throw new Error('Pledge IDs must be unique.');
+
+export const pledges = allPledges.filter(pledge => !catalogue.elections[pledge.election].archived);
+if (!pledges.length) throw new Error('No public pledge records found.');
