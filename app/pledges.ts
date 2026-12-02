@@ -1,85 +1,112 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { parse } from 'yaml';
+import { z } from 'zod';
 
-type Election = `GE${number}`;
-type Source = readonly [label: string, url: string];
-type TableFormat = 'per-pledge-source' | 'shared-source';
-
-const electionSources = [
-  { election: 'GE15', year: 2022, file: 'ge15-pakatan-harapan.md', format: 'per-pledge-source' },
-  { election: 'GE14', year: 2018, file: 'ge14-first-100-days.md', format: 'shared-source' },
-] satisfies { election: Election; year: number; file: string; format: TableFormat }[];
-
-const statuses = [
-  'Met', 'Partly met', 'In progress', 'Not met', 'Not met by the deadline',
-  'Insufficient evidence', 'Awaiting review',
-] as const;
-export type PledgeStatus = typeof statuses[number];
-
-function isPledgeStatus(value: string): value is PledgeStatus {
-  return statuses.some(status => status === value);
-}
-
-export interface Pledge {
-  id: string;
-  title: string;
-  election: Election;
-  year: number;
-  status: PledgeStatus;
-  source: Source;
-  detail: string;
-}
-
-const link = /\[([^\]]+)\]\(([^)]+)\)/;
-
-function slug(title: string): string {
-  return title.toLowerCase().replace(/[^\w -]/g, '').replaceAll(' ', '-');
-}
-
-export function parsePledges(content: string, election: Election, year: number, format: TableFormat = 'per-pledge-source'): Pledge[] {
-  const [intro, ...sections] = content.split(/^## /m);
-  const details = new Map(sections.map(section => {
-    const headingEnd = section.indexOf('\n');
-    return [slug(section.slice(0, headingEnd)), section.slice(headingEnd).trim()];
-  }));
-  const sharedSource = intro.split(/^\| /m, 1)[0].match(link);
-  const idPattern = new RegExp(`^${election.toLowerCase()}-[a-z0-9]+(?:-[a-z0-9]+)*$`);
-
-  const records = intro.split('\n')
-    .filter(line => /^\| (?!Pledge ID |---)/.test(line))
-    .map((line): Pledge => {
-      const cells = line.trim().slice(1, -1).split('|').map(cell => cell.trim());
-      if (cells.length !== 4 || cells.some(cell => !cell)) {
-        throw new Error(`Invalid pledge table row in ${election}: ${line}`);
-      }
-      const [id, left, middle, status] = cells;
-      if (!idPattern.test(id)) {
-        throw new Error(`Invalid pledge ID for ${election}: ${id}`);
-      }
-      const title = format === 'shared-source' ? middle : left;
-      const source = format === 'shared-source' ? sharedSource : middle.match(link);
-      const rating = status.match(link);
-      const detail = rating ? details.get(rating[2].slice(1)) : '';
-      const ratingLabel = rating?.[1] ?? status;
-      if (!source?.[2].startsWith('https://') || detail === undefined || !isPledgeStatus(ratingLabel)) {
-        throw new Error(`Invalid pledge source, rating or evidence link: ${election} / ${title}`);
-      }
-      return {
-        id,
-        title,
-        election,
-        year,
-        status: ratingLabel,
-        source: [source[1], source[2]],
-        detail,
-      };
-    });
-  if (records.length === 0) throw new Error(`No pledge records found for ${election}.`);
-  return records;
-}
-
-export const pledges = electionSources.flatMap(({ file, election, year, format }) =>
-  parsePledges(readFileSync(file, 'utf8'), election, year, format),
+const text = z.string().trim().min(1);
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const electionCode = z.custom<`GE${number}`>(
+  value => typeof value === 'string' && /^GE[1-9]\d*$/.test(value),
+  'Expected an election code such as GE15.',
 );
-if (new Set(pledges.map(pledge => pledge.id)).size !== pledges.length) {
-  throw new Error('Pledge IDs must be unique.');
+
+const catalogueSchema = z.strictObject({
+  elections: z.record(electionCode, z.number().int().min(1959)),
+  pledgeMakers: z.record(slug, z.strictObject({
+    name: text,
+    kind: z.enum(['coalition', 'party', 'candidate']),
+  })),
+  topics: z.record(slug, text),
+});
+
+const outcomes = z.enum([
+  'Met', 'Partly met', 'In progress', 'Not met', 'Not met by the deadline', 'Insufficient evidence',
+]);
+export type PledgeStatus = z.infer<typeof outcomes> | 'Awaiting review';
+
+const sourceSchema = z.strictObject({
+  document: text,
+  reference: text,
+  label: text,
+  url: z.url({ protocol: /^https$/ }),
+  language: z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/),
+});
+
+const recordSchema = z.strictObject({
+  id: slug,
+  election: electionCode,
+  pledgedBy: slug,
+  title: text,
+  topic: slug,
+  sources: z.array(sourceSchema).min(1),
+  deadline: text.optional(),
+  responsible: text.optional(),
+  deliveryTest: text.optional(),
+  assessment: z.strictObject({
+    status: outcomes,
+    asOf: z.iso.date().optional(),
+    atDeadline: z.literal(true).optional(),
+    rationale: text,
+  }).refine(value => value.asOf || value.atDeadline, 'An assessment needs a date or a deadline reference.').optional(),
+}).superRefine((value, context) => {
+  if (!value.id.startsWith(value.election.toLowerCase() + '-')) {
+    context.addIssue({ code: 'custom', path: ['id'], message: 'Pledge ID must start with its election code.' });
+  }
+  if (value.assessment?.atDeadline && !value.deadline) {
+    context.addIssue({ code: 'custom', path: ['deadline'], message: 'An assessment at the deadline needs a pledge deadline.' });
+  }
+  if (value.assessment && !value.deliveryTest) {
+    context.addIssue({ code: 'custom', path: ['deliveryTest'], message: 'An assessed pledge needs a delivery test.' });
+  }
+});
+
+type Catalogue = z.infer<typeof catalogueSchema>;
+type RecordMetadata = z.infer<typeof recordSchema>;
+export type Pledge = RecordMetadata & {
+  year: number;
+  pledgeMaker: Catalogue['pledgeMakers'][string];
+  topicName: string;
+  status: PledgeStatus;
+  detail: string;
+};
+
+function readYaml(content: string): unknown {
+  return parse(content, { maxAliasCount: 0 });
 }
+
+const catalogue = catalogueSchema.parse(readYaml(readFileSync('content/catalogue.yml', 'utf8')));
+
+export function parsePledge(content: string, filename: string): Pledge {
+  try {
+    const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/);
+    if (!match) throw new Error('Expected YAML front matter.');
+    const entry = recordSchema.parse(readYaml(match[1]));
+    if (basename(filename) !== `${entry.id}.md`) throw new Error('The filename must match the permanent pledge ID.');
+    if (!Object.hasOwn(catalogue.elections, entry.election)) throw new Error(`Unknown election: ${entry.election}`);
+    if (!Object.hasOwn(catalogue.pledgeMakers, entry.pledgedBy)) throw new Error(`Unknown pledge maker: ${entry.pledgedBy}`);
+    if (!Object.hasOwn(catalogue.topics, entry.topic)) throw new Error(`Unknown topic: ${entry.topic}`);
+
+    return {
+      ...entry,
+      year: catalogue.elections[entry.election],
+      pledgeMaker: catalogue.pledgeMakers[entry.pledgedBy],
+      topicName: catalogue.topics[entry.topic],
+      status: entry.assessment?.status ?? 'Awaiting review',
+      detail: match[2].trim(),
+    };
+  } catch (error) {
+    throw new Error(`${filename}: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
+  }
+}
+
+const directory = 'content/pledges';
+const files = readdirSync(directory, { recursive: true, withFileTypes: true })
+  .filter(file => file.isFile() && file.name.endsWith('.md'));
+
+export const pledges = files.map(file => {
+  const path = join(file.parentPath, file.name);
+  return parsePledge(readFileSync(path, 'utf8'), path);
+}).sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, 'en'));
+
+if (!pledges.length) throw new Error('No pledge records found.');
+if (new Set(pledges.map(pledge => pledge.id)).size !== pledges.length) throw new Error('Pledge IDs must be unique.');

@@ -1,0 +1,16 @@
+elections:
+  GE14: 2018
+  GE15: 2022
+pledgeMakers:
+  ph:
+    name: Pakatan Harapan
+    kind: coalition
+topics:
+  agriculture: Agriculture
+  cost-of-living: Cost of living
+  education: Education
+  governance: Governance
+  health: Health
+  infrastructure: Infrastructure
+  labour: Labour
+  social-protection: Social protection

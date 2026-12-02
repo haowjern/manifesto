@@ -7,7 +7,7 @@ The tracker starts with federal election manifestos. Budgets, laws and governmen
 
 ## Preview the tracker
 
-With Node.js 22, run `npm ci` and then `npm run dev`. Open the local URL printed by Next.js. Run `npm run build` to type-check and export the static site to `out/`. Next.js reads the campaign pledge Markdown files when building the page.
+With Node.js 22, run `npm ci` and then `npm run dev`. Open the local URL printed by Next.js. Run `npm run build` to type-check and export the static site to `out/`. Next.js validates and reads the individual records under [`content/pledges/`](content/pledges) when building the page.
 
 To publish on GitHub Pages, select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. The included workflow builds changes and deploys from the default branch.
 
@@ -31,7 +31,7 @@ The Lighthouse report includes three mobile runs. CI warns when the median perfo
 
 English is currently enabled. The locale registry in [`app/i18n/messages.ts`](app/i18n/messages.ts) also defines Malay (`ms`), Simplified Chinese (`zh-Hans`), and Tamil (`ta`). To enable a language, add a complete `Messages` dictionary and register it under its locale code. Keep the `{count}` and `{total}` placeholders in the result count message.
 
-The build generates a page at the enabled locale’s path, and the header selector lists enabled languages. The root remains the English homepage. To translate pledge titles or evidence, or link to a manifesto edition in that language, add overrides keyed by the pledge’s existing ID in the locale config. Missing translations fall back to English. Prefer an equivalent English edition for the default source, and identify the language of evidence available only in another language.
+The build generates a page at the enabled locale’s path, and the header selector lists enabled languages. The root remains the English homepage. Translate pledge titles and notes by ID in the locale config, and add equivalent manifesto editions to the record’s `sources` list. The app prefers a source in the selected language, then English, then the first available source. Identify the language in the link label and explain differences between editions in the record’s notes.
 
 ## Contribute
 
@@ -41,11 +41,10 @@ The site footer links to the repository and evidence issue form. Local previews 
 
 ## How to update a pledge
 
-To add an election, register its year and Markdown file in [the election sources](app/pledges.ts). Use the GE15 table format for a new file. The browse page creates the section automatically and orders elections newest first.
-
-1. Assign each new pledge a unique ID with the election prefix and lowercase words separated by hyphens, such as `ge15-restore-parliamentary-service-act`. Keep the ID when editing its title or rating. Link to the original promise and record who made it, who had responsibility, the deadline, and what would establish delivery. Keep each numbered manifesto pledge together and assess its parts within the entry.
-2. Add dated evidence with a source and a short explanation of what it shows. Record an announcement, funding, a legal change, or delivery at the stage the source actually supports. Where an agency reports its own results, identify it.
-3. Give the pledge a rating as of its deadline, or as of the latest review if the deadline is ahead or unspecified. Keep later developments in the same entry. If responsibility changes, record who took over, when, and what had already happened.
+1. Add the election year or pledge maker to [`content/catalogue.yml`](content/catalogue.yml) if needed. Reuse a topic from that file whenever it fits. A shared coalition pledge belongs to the coalition. A pledge from a member party’s own manifesto belongs to that party.
+2. Create one Markdown file per independently assessable promise under `content/pledges/<election>/<pledge-maker>/`. Use the permanent ID as the filename and keep it when editing the title. Record one primary topic and cite the original document, page or item, and language. Keep the source reference if several records come from the same manifesto passage. See an [existing record](content/pledges/ge15/ph/ge15-introduce-a-political-financing-law.md).
+3. Add dated evidence as Markdown bullets with a summary and public links. Distinguish announcements, funding, legal changes and delivery. Identify an agency when it reports its own results. Use the prose above the timeline for source wording or scope notes.
+4. Add a delivery test and an assessment when the evidence has been reviewed. Give the rating a rationale and an assessment date, or use `atDeadline: true` with the pledge’s recorded deadline. Records without an assessment show **Awaiting review**. Keep subsequent developments in the same evidence timeline.
 
 | Rating | When to use it |
 | --- | --- |

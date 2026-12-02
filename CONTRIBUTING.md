@@ -8,7 +8,7 @@ Official records such as parliamentary replies, gazettes, ministry data and audi
 
 ## Open a pull request
 
-Add the evidence to the pledge’s timeline with the date, a short summary, and a source link. Include a page or section reference for long documents. Keep the Pledge ID when editing a title or rating. If you propose a rating change, explain how the new evidence affects the [delivery test and rating](README.md#how-to-update-a-pledge). Link the issue if there is one.
+Find the pledge’s Markdown file in [`content/pledges/`](content/pledges) and add a dated bullet with a short summary and a public source. Include a page or section reference for long documents. Keep the permanent ID and filename when editing a title or rating. If you propose an assessment, add a rationale comparing the evidence with the [delivery test](README.md#how-to-update-a-pledge). Link the issue if there is one.
 
 A maintainer reviews the source and records the reason for any rating change.
 

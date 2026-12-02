@@ -1,36 +1,52 @@
 import { expect, test } from '@playwright/test';
-import { parsePledges, pledges } from '../app/pledges';
+import { stringify } from 'yaml';
+import { parsePledge, pledges } from '../app/pledges';
+
+const sample = {
+  id: 'ge15-restore-act',
+  election: 'GE15',
+  pledgedBy: 'ph',
+  title: 'Restore the Act',
+  topic: 'governance',
+  sources: [{
+    document: 'Manifesto', label: 'Manifesto', url: 'https://example.com', reference: 'Page 1', language: 'en',
+  }],
+};
+const file = sample.id + '.md';
+const markdown = (fields: object) => `---\n${stringify(fields)}---\n`;
 
 test('loads both elections with unique IDs and public manifesto sources', () => {
   expect(pledges.map(pledge => pledge.election)).toEqual(expect.arrayContaining(['GE14', 'GE15']));
   expect(new Set(pledges.map(pledge => pledge.id)).size).toBe(pledges.length);
-  expect(pledges.every(pledge => pledge.source[1].startsWith('https://'))).toBe(true);
+  expect(pledges.every(pledge => pledge.sources.every(source => source.url.startsWith('https://')))).toBe(true);
 });
 
-test('rejects unknown ratings and broken evidence anchors', () => {
-  const row = (rating: string) => `| ge15-restore-act | Restore the Act | [Manifesto](https://example.com) | ${rating} |`;
-  expect(() => parsePledges(row('Undocumented'), 'GE15', 2022)).toThrow(/invalid pledge/i);
-  expect(() => parsePledges(row('[Met](#missing)'), 'GE15', 2022)).toThrow(/invalid pledge/i);
-});
-
-test('keeps the explicit ID when a pledge title changes', () => {
-  const row = (title: string) => `| ge15-restore-act | ${title} | [Manifesto](https://example.com) | Awaiting review |`;
-  const [original] = parsePledges(row('Restore the Act'), 'GE15', 2022);
-  const [edited] = parsePledges(row('Bring back the Act'), 'GE15', 2022);
+test('defaults new records to awaiting review and keeps IDs stable when titles change', () => {
+  const original = parsePledge(markdown(sample), file);
+  const edited = parsePledge(markdown({ ...sample, title: 'Bring back the Act' }), file);
   expect(edited.id).toBe(original.id);
   expect(edited.title).not.toBe(original.title);
+  expect(edited.status).toBe('Awaiting review');
 });
 
-test('rejects absent, malformed and wrong-election IDs', () => {
-  for (const id of ['', 'ge15-Restore_Act', 'ge14-restore-act']) {
-    const row = `| ${id} | Restore the Act | [Manifesto](https://example.com) | Awaiting review |`;
-    expect(() => parsePledges(row, 'GE15', 2022)).toThrow(/invalid pledge/i);
+test('rejects invalid catalogue references and mismatched file names', () => {
+  expect(() => parsePledge(markdown({ ...sample, pledgedBy: 'unknown' }), file)).toThrow(/unknown pledge maker/i);
+  expect(() => parsePledge(markdown({ ...sample, topic: 'unknown' }), file)).toThrow(/unknown topic/i);
+  expect(() => parsePledge(markdown({ ...sample, election: 'GE99', id: 'ge99-test' }), 'ge99-test.md')).toThrow(/unknown election/i);
+  expect(() => parsePledge(markdown(sample), 'other.md')).toThrow(/filename must match/i);
+  expect(() => parsePledge(markdown({ ...sample, id: 'ge14-restore-act' }), file)).toThrow(/election code/i);
+});
+
+test('requires a source and a dated assessment with a rationale', () => {
+  expect(() => parsePledge(markdown({ ...sample, sources: [] }), file)).toThrow(/sources/);
+  for (const status of ['Undocumented', 'Awaiting review']) {
+    expect(() => parsePledge(markdown({ ...sample, assessment: { status, asOf: '2026-12-02', rationale: 'A reason' } }), file))
+      .toThrow(/status/);
   }
-});
-
-test('accepts records for a future election using the same table format', () => {
-  const row = '| ge16-example | Example pledge | [Manifesto](https://example.com) | Awaiting review |';
-  expect(parsePledges(row, 'GE16', 2027)).toMatchObject([
-    { id: 'ge16-example', election: 'GE16', year: 2027 },
-  ]);
+  expect(() => parsePledge(markdown({ ...sample, assessment: { status: 'Met', rationale: 'A reason' } }), file))
+    .toThrow(/assessment needs a date/i);
+  expect(() => parsePledge(markdown({ ...sample, assessment: { status: 'Met', atDeadline: true, rationale: 'A reason' } }), file))
+    .toThrow(/needs a pledge deadline/i);
+  expect(() => parsePledge(markdown({ ...sample, assessment: { status: 'Met', asOf: '2026-12-02', rationale: 'A reason' } }), file))
+    .toThrow(/needs a delivery test/i);
 });

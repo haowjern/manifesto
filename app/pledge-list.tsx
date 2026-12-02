@@ -37,8 +37,13 @@ function PledgeRow({ record, hidden, messages, locale }: {
   const lines = detail.split('\n').map(line => line.trim()).filter(Boolean);
   const notes = lines.filter(line => !line.startsWith('- '));
   const timeline = lines.filter(line => line.startsWith('- '));
-  const [sourceLabel, sourceUrl] = translation?.source ?? pledge.source;
-  const sourceLocale = translation?.source ? locale : defaultLocale;
+  const source = pledge.sources.find(item => item.language === locale)
+    ?? pledge.sources.find(item => item.language === defaultLocale)
+    ?? pledge.sources[0];
+  const assessment = pledge.assessment;
+  const assessmentDate = assessment?.asOf && new Intl.DateTimeFormat(locale, {
+    dateStyle: 'long', timeZone: 'UTC',
+  }).format(new Date(assessment.asOf));
 
   return (
     <details id={pledge.id} hidden={hidden}>
@@ -47,8 +52,18 @@ function PledgeRow({ record, hidden, messages, locale }: {
         <Badge status={pledge.status}>{messages.statuses[pledge.status]}</Badge>
       </summary>
       <div className="detail">
-        <p>{messages.author}</p>
-        <a lang={sourceLocale} hrefLang={sourceLocale} href={sourceUrl.startsWith('https://') ? sourceUrl : undefined}>{sourceLabel}</a>
+        <p>{messages.author.replace('{party}', pledge.pledgeMaker.name)}</p>
+        <a lang={defaultLocale} hrefLang={source.language} href={source.url}>{source.label}</a>
+        {pledge.deadline && <p><strong>{messages.deadline}:</strong> <span lang={defaultLocale}>{pledge.deadline}</span></p>}
+        {pledge.responsible && <p><strong>{messages.responsible}:</strong> <span lang={defaultLocale}>{pledge.responsible}</span></p>}
+        {pledge.deliveryTest && <p><strong>{messages.deliveryTest}:</strong> <span lang={defaultLocale}>{pledge.deliveryTest}</span></p>}
+        {assessment && (
+          <p>
+            <strong>{messages.assessment}:</strong> {messages.statuses[assessment.status]}
+            {assessmentDate ? ` · ${assessmentDate}` : ` · ${messages.assessmentAtDeadline}`}
+            {' · '}<span lang={defaultLocale}>{assessment.rationale}</span>
+          </p>
+        )}
         {notes.map((line, index) => <p key={index} lang={detailLocale}>{inline(line)}</p>)}
         {timeline.length > 0 && (
           <>
@@ -79,7 +94,8 @@ export function PledgeList({ records, messages, locale }: {
   const elections = [...groups.entries()].sort(([, a], [, b]) => b.year - a.year);
   const statuses = [...new Set(records.map(({ pledge }) => pledge.status))];
   const matches = new Set(records.filter(({ pledge, translation }) => {
-    const text = [pledge.title, translation?.title, pledge.election, pledge.year, 'Pakatan Harapan'].join(' ').toLocaleLowerCase(locale);
+    const text = [pledge.title, translation?.title, pledge.election, pledge.year,
+      pledge.pledgeMaker.name, pledge.pledgedBy, pledge.topicName].join(' ').toLocaleLowerCase(locale);
     return terms.every(term => text.includes(term))
       && (!election || pledge.election === election)
       && (!status || pledge.status === status);

@@ -30,7 +30,12 @@ const english = {
   missingPage: 'Page not found',
   missingPageDescription: 'This page may have moved, or the link may be incorrect.',
   backToTracker: 'Back to the pledge tracker',
-  author: 'Promised by Pakatan Harapan',
+  author: 'Promised by {party}',
+  responsible: 'Responsible for delivery',
+  deadline: 'Deadline',
+  deliveryTest: 'Delivery test',
+  assessment: 'Assessment',
+  assessmentAtDeadline: 'At the deadline',
   evidence: 'Evidence timeline',
   pending: 'Evidence review is pending.',
   language: 'Language',
@@ -51,7 +56,7 @@ const english = {
 };
 
 export type Messages = typeof english;
-export type PledgeTranslation = Partial<Pick<Pledge, 'title' | 'detail' | 'source'>>;
+export type PledgeTranslation = Partial<Pick<Pledge, 'title' | 'detail'>>;
 type LocaleConfig = {
   messages: Messages;
   pledges?: Readonly<Record<string, PledgeTranslation>>;
