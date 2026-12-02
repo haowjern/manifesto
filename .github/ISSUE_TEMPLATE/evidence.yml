@@ -1,0 +1,29 @@
+name: Submit pledge evidence
+description: Share a source that documents progress, a setback, or a correction.
+body:
+  - type: input
+    id: pledge
+    attributes:
+      label: Campaign pledge
+      description: Link to the tracker entry or give the election and pledge name.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source URL
+      description: Link to the document or article that supports the update.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: Give the event date or reporting period if known. Otherwise, give the publication date or leave this blank.
+  - type: textarea
+    id: finding
+    attributes:
+      label: What does the source show?
+      description: A sentence or two is enough. Include a page number or section if it helps locate the evidence.
+    validations:
+      required: true

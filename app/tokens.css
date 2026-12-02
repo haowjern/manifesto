@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+
+  --text-primary: #1e293b;
+  --text-muted: #475569;
+  --text-accent: #172554;
+  --text-link: #1d4ed8;
+  --surface-page: #f8fafc;
+  --surface-raised: #fff;
+  --surface-hover: #e8eef9;
+  --surface-expanded: #eff6ff;
+  --border-subtle: #dbe3ee;
+  --border-control: #7c899b;
+  --header-surface: #172554;
+  --header-text: #fff;
+  --header-text-muted: #dbeafe;
+  --flag-red: #cc0001;
+  --flag-yellow: #ffcc00;
+
+  --status-neutral-surface: #eef2f6;
+  --status-neutral-text: #334155;
+  --status-success-surface: #d8eddf;
+  --status-success-text: #185239;
+  --status-partial-surface: #fff1c9;
+  --status-partial-text: #654900;
+  --status-missed-surface: #f9e3df;
+  --status-missed-text: #792e22;
+
+  --font-body: system-ui, sans-serif;
+  --font-heading: Georgia, serif;
+  --ui-font-control: .9rem;
+  --ui-font-badge: .875rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --radius-control: 7px;
+  --radius-panel: 10px;
+  --radius-pill: 999px;
+  --target-min: 44px;
+  --field-height: 46px;
+  --focus-color: #1d4ed8;
+  --focus-width: 3px;
+}
+
+@theme inline {
+  --color-background: var(--surface-raised);
+  --color-foreground: var(--text-primary);
+  --color-primary: var(--text-accent);
+  --color-primary-foreground: var(--header-text);
+  --color-muted: var(--surface-hover);
+  --color-muted-foreground: var(--text-muted);
+  --color-secondary: var(--status-neutral-surface);
+  --color-secondary-foreground: var(--status-neutral-text);
+  --color-input: var(--border-control);
+  --color-border: var(--border-subtle);
+  --color-ring: var(--focus-color);
+  --color-destructive: var(--status-missed-text);
+  --color-accent: var(--surface-expanded);
+  --color-accent-foreground: var(--text-accent);
+  --color-popover: var(--surface-raised);
+  --color-popover-foreground: var(--text-primary);
+  --color-card: var(--surface-raised);
+  --color-card-foreground: var(--text-primary);
+  --color-status-success: var(--status-success-surface);
+  --color-status-success-foreground: var(--status-success-text);
+  --color-status-partial: var(--status-partial-surface);
+  --color-status-partial-foreground: var(--status-partial-text);
+  --color-status-missed: var(--status-missed-surface);
+  --color-status-missed-foreground: var(--status-missed-text);
+  --radius-lg: var(--radius-control);
+}
