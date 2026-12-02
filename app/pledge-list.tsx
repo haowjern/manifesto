@@ -2,13 +2,13 @@
 
 import { useRef, useState, type ReactNode } from 'react';
 import type { Pledge } from './pledges';
-import { defaultLocale, type Locale, type Messages } from './i18n/messages';
+import { defaultLocale, type Locale, type Messages, type PledgeTranslation } from './i18n/messages';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { NativeSelect } from './ui/native-select';
 import { Badge } from './ui/badge';
 
-type PledgeRecord = { pledge: Pledge; translation?: Partial<Pick<Pledge, 'title' | 'detail'>> };
+type PledgeRecord = { pledge: Pledge; translation?: PledgeTranslation };
 
 function inline(text: string): ReactNode[] {
   const tokens = /\*\*([^*]+)\*\*|\[([^\]]+)\]\((https:\/\/[^)]+)\)/g;
@@ -37,7 +37,8 @@ function PledgeRow({ record, hidden, messages, locale }: {
   const lines = detail.split('\n').map(line => line.trim()).filter(Boolean);
   const notes = lines.filter(line => !line.startsWith('- '));
   const timeline = lines.filter(line => line.startsWith('- '));
-  const [sourceLabel, sourceUrl] = pledge.source;
+  const [sourceLabel, sourceUrl] = translation?.source ?? pledge.source;
+  const sourceLocale = translation?.source ? locale : defaultLocale;
 
   return (
     <details id={pledge.id} hidden={hidden}>
@@ -47,7 +48,7 @@ function PledgeRow({ record, hidden, messages, locale }: {
       </summary>
       <div className="detail">
         <p>{messages.author}</p>
-        <a lang={defaultLocale} href={sourceUrl.startsWith('https://') ? sourceUrl : undefined}>{sourceLabel}</a>
+        <a lang={sourceLocale} hrefLang={sourceLocale} href={sourceUrl.startsWith('https://') ? sourceUrl : undefined}>{sourceLabel}</a>
         {notes.map((line, index) => <p key={index} lang={detailLocale}>{inline(line)}</p>)}
         {timeline.length > 0 && (
           <>
@@ -55,7 +56,7 @@ function PledgeRow({ record, hidden, messages, locale }: {
             <ul lang={detailLocale}>{timeline.map((line, index) => <li key={index}>{inline(line.slice(2))}</li>)}</ul>
           </>
         )}
-        {!detail && <p>{messages.pending}</p>}
+        {pledge.status === 'Awaiting review' && <p>{messages.pending}</p>}
       </div>
     </details>
   );

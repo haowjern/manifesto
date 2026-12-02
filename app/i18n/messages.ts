@@ -51,7 +51,7 @@ const english = {
 };
 
 export type Messages = typeof english;
-type PledgeTranslation = Partial<Pick<Pledge, 'title' | 'detail'>>;
+export type PledgeTranslation = Partial<Pick<Pledge, 'title' | 'detail' | 'source'>>;
 type LocaleConfig = {
   messages: Messages;
   pledges?: Readonly<Record<string, PledgeTranslation>>;

@@ -31,8 +31,8 @@ Pakatan Harapan made these ten campaign commitments in *Buku Harapan*. The 2018 
 **Rating at 100 days:** Partly met. The government held the price of RON95 steady through subsidies. Contemporary reporting near the deadline found that the targeted subsidy was still under study.
 
 - **7 June 2018:** The Ministry of Finance confirmed fixed prices of RM2.20 per litre for RON95 and RM2.18 for diesel. Premium RON97 moved to a managed float. [Ministry of Finance press statement](https://www.mof.gov.my/portal/arkib/press/MR2018/Jun/Sidang%20Media%20_%20RON95%20And%20Diesel%20Retail%20Prices%20To%20Remain%20The%20Same%2C%20While%20RON97%20To%20Float.pdf#page=1)
-- **17 August 2018:** Malaysiakini reported that the government was still studying how to target the subsidy. [Malaysiakini’s 100-day review, item 2](https://www.malaysiakini.com/news/439320)
-- **24 December 2018:** The Ministry of Finance confirmed it had maintained both prices since June and described targeting as part of its plans. [Ministry of Finance press statement](https://www.mof.gov.my/portal/arkib/media/2018/dis/Siaran_Media_Harga_Runcit_Petrol_20181224.pdf#page=1)
+- **17 August 2018:** Malaysiakini reported that the government was still studying how to target the subsidy. [Malaysiakini’s 100-day review, item 2](https://www.malaysiakini.com/news/439280)
+- **24 December 2018:** The Ministry of Finance confirmed it had maintained both prices since June and described targeting as part of its plans. [Ministry of Finance press statement (Malay)](https://www.mof.gov.my/portal/arkib/media/2018/dis/Siaran_Media_Harga_Runcit_Petrol_20181224.pdf#page=1)
 
 ## 5. Equalise minimum wages nationwide and begin the process of raising them
 
@@ -40,8 +40,8 @@ Pakatan Harapan made these ten campaign commitments in *Buku Harapan*. The 2018 
 **Delivery test:** A single statutory minimum wage applies nationwide and the process of raising it begins within 100 days.  
 **Rating at 100 days:** Partly met. Contemporary reporting recorded that the process had begun while regional rates still differed.
 
-- **17 August 2018:** Malaysiakini reported that work on an increase had begun and the existing regional rates still applied. [Malaysiakini’s 100-day review, item 5](https://www.malaysiakini.com/news/439320)
-- **5 September 2018:** The government announced a uniform RM1,050 rate after the Council’s review. [Prime Minister’s Office announcement](https://www.pmo.gov.my/wp-content/uploads/2019/03/Kenyataan_Akhbar_berkenaan_gaji_minimum_untuk_sektor_swasta__5_September_2018.pdf#page=1)
+- **17 August 2018:** Malaysiakini reported that work on an increase had begun and the existing regional rates still applied. [Malaysiakini’s 100-day review, item 5](https://www.malaysiakini.com/news/439280)
+- **5 September 2018:** The government announced a uniform RM1,050 rate after the Council’s review. [Prime Minister’s Office announcement (Malay)](https://www.pmo.gov.my/wp-content/uploads/2019/03/Kenyataan_Akhbar_berkenaan_gaji_minimum_untuk_sektor_swasta__5_September_2018.pdf#page=1)
 - **1 January 2019:** The uniform rate took effect at RM1,100 under the 2018 order as amended, during the same administration. [Minimum Wages Order 2018](https://jtksm.mohr.gov.my/sites/default/files/2023-03/42.%20P.U.%20%28A%29%202018_265%20Perintah%20Gaji%20Minimum%202018.pdf#page=4) · [Amendment](https://gajiminimum.mohr.gov.my/wp-content/uploads/Warta-PGM-2018_Pindaan.pdf#page=4)
 
 ## 8. Create a special Cabinet committee on the Malaysia Agreement 1963
@@ -50,5 +50,5 @@ Pakatan Harapan made these ten campaign commitments in *Buku Harapan*. The 2018 
 **Delivery test:** A special Cabinet committee with a remit covering implementation of the Malaysia Agreement 1963 is formally established within 100 days.  
 **Rating at 100 days:** Not met by the deadline. Preparations were reported in August. Parliament’s records date the formal decision to September.
 
-- **17 August 2018:** Malaysiakini reported that the Cabinet had agreed in principle to form the committee and that membership was still pending. [Malaysiakini’s 100-day review, item 8](https://www.malaysiakini.com/news/439320)
-- **5 September 2018:** The Cabinet formally agreed to establish the committee. Its terms included reviewing the rights and autonomy of Sabah and Sarawak. A later parliamentary account also dates the committee’s establishment to 5 September. [2018 written parliamentary answer](https://www.parlimen.gov.my/files/jindex/pdf/JWP%20DR%20151018.pdf#page=69) · [2020 parliamentary record](https://www.parlimen.gov.my/files/jindex/pdf/TP23112020.pdf#page=4)
+- **17 August 2018:** Malaysiakini reported that the Cabinet had agreed in principle to form the committee and that membership was still pending. [Malaysiakini’s 100-day review, item 8](https://www.malaysiakini.com/news/439280)
+- **5 September 2018:** The Cabinet formally agreed to establish the committee. Its terms included reviewing the rights and autonomy of Sabah and Sarawak. A later parliamentary account also dates the committee’s establishment to 5 September. [2018 written parliamentary answer (Malay)](https://www.parlimen.gov.my/files/jindex/pdf/JWP%20DR%20151018.pdf#page=69) · [2020 parliamentary record (Malay)](https://www.parlimen.gov.my/files/jindex/pdf/TP23112020.pdf#page=4)

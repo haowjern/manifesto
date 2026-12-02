@@ -31,7 +31,7 @@ The Lighthouse report includes three mobile runs. CI warns when the median perfo
 
 English is currently enabled. The locale registry in [`app/i18n/messages.ts`](app/i18n/messages.ts) also defines Malay (`ms`), Simplified Chinese (`zh-Hans`), and Tamil (`ta`). To enable a language, add a complete `Messages` dictionary and register it under its locale code. Keep the `{count}` and `{total}` placeholders in the result count message.
 
-The build generates a page at the enabled locale’s path and the header shows a language switcher once two or more languages are enabled. The root remains the English homepage. To translate pledge titles or evidence, add overrides keyed by the pledge’s existing ID in the locale config. Missing pledge translations display the English text with its language marked for assistive technology. The original Markdown and source links remain the evidence record.
+The build generates a page at the enabled locale’s path, and the header selector lists enabled languages. The root remains the English homepage. To translate pledge titles or evidence, or link to a manifesto edition in that language, add overrides keyed by the pledge’s existing ID in the locale config. Missing translations fall back to English. Prefer an equivalent English edition for the default source, and identify the language of evidence available only in another language.
 
 ## Contribute
 

@@ -11,8 +11,10 @@ test('serves English by default and shows only enabled languages', async ({ page
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page).toHaveTitle('Malaysia Pledge Tracker');
-    await expect(page.getByRole('navigation', { name: 'Language' }))
-      .toHaveCount(enabledLocales.length > 1 ? 1 : 0);
+    const language = page.getByRole('combobox', { name: 'Language', exact: true });
+    await expect(language).toBeVisible();
+    await expect(language).toHaveValue('en');
+    await expect(language.getByRole('option')).toHaveCount(enabledLocales.length);
   }
   if (!isEnabledLocale('ms')) {
     const response = await page.goto('/ms/');
@@ -63,8 +65,20 @@ test('opens the evidence timeline and links to public sources', async ({ page })
   await expect(pledge.getByRole('heading', { name: 'Evidence timeline' })).toBeHidden();
   await pledge.getByText('Restore the Parliamentary Service Act', { exact: true }).click();
   await expect(pledge.getByRole('heading', { name: 'Evidence timeline' })).toBeVisible();
+  await expect(pledge.getByRole('link', { name: 'Democratic reform, p. 42 (English)' }))
+    .toHaveAttribute('hreflang', 'en');
+  await expect(pledge.getByRole('link', { name: 'Bernama report (English)' })).toBeVisible();
   await expect(pledge.getByRole('link', { name: 'Dewan Rakyat Hansard' }))
     .toHaveAttribute('href', 'https://hansard.parlimen.gov.my/hansard/dewan-rakyat/2026-11-02');
+});
+
+test('shows differing manifesto wording alongside the English edition', async ({ page }) => {
+  await page.goto('/');
+  const pledge = page.locator('details').filter({ hasText: 'Provide free breakfast to all school students' });
+  await pledge.locator('summary').click();
+  await expect(pledge.getByText(/describes expanded targeted provision/)).toBeVisible();
+  await expect(pledge.getByRole('link', { name: 'Malay edition, p. 13' })).toBeVisible();
+  await expect(pledge.getByText('Evidence review is pending.')).toBeVisible();
 });
 
 test('can reach the filters and open a pledge with the keyboard', async ({ page }) => {

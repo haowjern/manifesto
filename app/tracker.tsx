@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { enabledLocales, localeConfig, localeNames, localePath, type Locale } from './i18n/messages';
+import { enabledLocales, localeConfig, type Locale } from './i18n/messages';
 import { pledges } from './pledges';
 import { PledgeList } from './pledge-list';
 import { contributionLinks } from './contribution-links';
+import { LanguageSelector } from './ui/language-selector';
 
 export function Tracker({ locale }: { locale: Locale }) {
   const { messages, pledges: translations } = localeConfig(locale);
@@ -16,16 +17,7 @@ export function Tracker({ locale }: { locale: Locale }) {
     <>
       <header>
         <div className="wrap">
-          {enabledLocales.length > 1 && (
-            <nav aria-label={messages.language} className="languages">
-              {enabledLocales.map(language => (
-                <Link key={language} href={localePath(language)} lang={language}
-                  hrefLang={language} aria-current={language === locale ? 'page' : undefined}>
-                  {localeNames[language]}
-                </Link>
-              ))}
-            </nav>
-          )}
+          <LanguageSelector locale={locale} locales={enabledLocales} label={messages.language} />
           <h1>{messages.title}</h1>
           <p>{messages.description}</p>
         </div>
