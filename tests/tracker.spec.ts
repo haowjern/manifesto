@@ -23,11 +23,22 @@ test('serves English by default and shows only enabled languages', async ({ page
 test('combines election, status and keyword filters', async ({ page }) => {
   await page.goto('/');
   const results = page.getByRole('region', { name: 'Pledge results' });
-  await expect(results.getByRole('heading', { level: 3 })).toHaveText(electionHeadings);
+  await expect(results.getByRole('heading', { level: 2 })).toHaveText(electionHeadings);
+  for (const election of ['GE15', 'GE14']) {
+    const records = pledges.filter(pledge => pledge.election === election);
+    const assessed = records.filter(pledge => pledge.status !== 'Awaiting review').length;
+    const coverage = results.getByRole('region', { name: new RegExp(`^${election}`) })
+      .getByRole('list', { name: 'Tracker coverage' });
+    await expect(coverage.getByRole('listitem')).toHaveText([
+      `${records.length} indexed`,
+      `${assessed} assessed`,
+      `${records.length - assessed} awaiting review`,
+    ]);
+  }
   await expect(results.getByText('Restore the Parliamentary Service Act')).toBeVisible();
 
   await page.getByRole('combobox', { name: 'Election', exact: true }).selectOption('GE14');
-  await expect(results.getByRole('heading', { level: 3 })).toHaveText(['GE14 · 2018']);
+  await expect(results.getByRole('heading', { level: 2 })).toHaveText(['GE14 · 2018']);
   await expect(results.getByText('Restore the Parliamentary Service Act')).toBeHidden();
   await page.getByRole('combobox', { name: 'Status', exact: true }).selectOption('Partly met');
   await page.getByRole('searchbox', { name: 'Search pledges' }).fill('GST');
@@ -36,14 +47,14 @@ test('combines election, status and keyword filters', async ({ page }) => {
 
   await page.getByRole('searchbox', { name: 'Search pledges' }).fill('no matching pledge');
   await expect(results.getByText('No pledges match your search and filters.')).toBeVisible();
-  await expect(results.getByRole('heading', { level: 3 })).toHaveCount(0);
+  await expect(results.getByRole('heading', { level: 2 })).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page.getByRole('searchbox', { name: 'Search pledges' })).toBeFocused();
   await expect(page.getByRole('searchbox', { name: 'Search pledges' })).toHaveValue('');
   await expect(page.getByRole('combobox', { name: 'Election', exact: true })).toHaveValue('');
   await expect(page.getByRole('combobox', { name: 'Status', exact: true })).toHaveValue('');
   await expect(results.getByText('Restore the Parliamentary Service Act')).toBeVisible();
-  await expect(results.getByRole('heading', { level: 3 })).toHaveText(electionHeadings);
+  await expect(results.getByRole('heading', { level: 2 })).toHaveText(electionHeadings);
 });
 
 test('opens the evidence timeline and links to public sources', async ({ page }) => {
@@ -86,7 +97,7 @@ test('offers a return link from an unknown page', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
   }
   await page.getByRole('link', { name: 'Back to the pledge tracker' }).click();
-  await expect(page.getByRole('heading', { name: 'Browse pledges' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'GE15 · 2022' })).toBeVisible();
 });
 
 test('opens the rating methodology from the footer', async ({ page }) => {
@@ -96,7 +107,7 @@ test('opens the rating methodology from the footer', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'What the ratings mean' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'CC BY 4.0' })).toBeVisible();
   await page.getByRole('link', { name: 'Back to the pledge tracker' }).click();
-  await expect(page.getByRole('heading', { name: 'Browse pledges' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'GE15 · 2022' })).toBeVisible();
 });
 
 test.describe('narrow touch viewport', () => {

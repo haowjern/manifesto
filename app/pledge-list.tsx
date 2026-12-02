@@ -51,7 +51,7 @@ function PledgeRow({ record, hidden, messages, locale }: {
         {notes.map((line, index) => <p key={index} lang={detailLocale}>{inline(line)}</p>)}
         {timeline.length > 0 && (
           <>
-            <h4>{messages.evidence}</h4>
+            <h3>{messages.evidence}</h3>
             <ul lang={detailLocale}>{timeline.map((line, index) => <li key={index}>{inline(line.slice(2))}</li>)}</ul>
           </>
         )}
@@ -124,10 +124,19 @@ export function PledgeList({ records, messages, locale }: {
       <section id="list" aria-label={messages.resultsLabel}>
         {elections.map(([code, group]) => {
           const headingId = code.toLowerCase();
+          const indexed = group.records.length;
+          const assessed = group.records.filter(({ pledge }) => pledge.status !== 'Awaiting review').length;
           return (
             <section key={code} className="pledge-group" aria-labelledby={headingId}
               hidden={!group.records.some(record => matches.has(record.pledge.id))}>
-              <h3 id={headingId}>{code} <span>· {group.year}</span></h3>
+              <div className="pledge-group-header">
+                <h2 id={headingId}>{code} <span>· {group.year}</span></h2>
+                <ul className="stats" aria-label={messages.coverageLabel}>
+                  <li><strong>{format.format(indexed)}</strong> {messages.indexed}</li>
+                  <li><strong>{format.format(assessed)}</strong> {messages.assessed}</li>
+                  <li><strong>{format.format(indexed - assessed)}</strong> {messages.awaitingReview}</li>
+                </ul>
+              </div>
               <div className="pledge-group-list">
                 {group.records.map(record => <PledgeRow key={record.pledge.id} record={record}
                   messages={messages} locale={locale} hidden={!matches.has(record.pledge.id)} />)}

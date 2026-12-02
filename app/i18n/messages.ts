@@ -17,7 +17,6 @@ const english = {
   indexed: 'indexed',
   assessed: 'assessed',
   awaitingReview: 'awaiting review',
-  browse: 'Browse pledges',
   search: 'Search pledges',
   searchPlaceholder: 'Search by keyword',
   election: 'Election',

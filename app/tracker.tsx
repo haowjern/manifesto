@@ -6,8 +6,6 @@ import { contributionLinks } from './contribution-links';
 
 export function Tracker({ locale }: { locale: Locale }) {
   const { messages, pledges: translations } = localeConfig(locale);
-  const assessed = pledges.filter(pledge => pledge.status !== 'Awaiting review').length;
-  const format = new Intl.NumberFormat(locale);
   const records = pledges.map(pledge => ({
     pledge,
     translation: translations?.[pledge.id],
@@ -33,12 +31,6 @@ export function Tracker({ locale }: { locale: Locale }) {
         </div>
       </header>
       <main className="wrap">
-        <div className="stats" aria-label={messages.coverageLabel}>
-          <span><strong>{format.format(pledges.length)}</strong> {messages.indexed}</span>
-          <span><strong>{format.format(assessed)}</strong> {messages.assessed}</span>
-          <span><strong>{format.format(pledges.length - assessed)}</strong> {messages.awaitingReview}</span>
-        </div>
-        <h2>{messages.browse}</h2>
         <PledgeList records={records} locale={locale} messages={messages} />
       </main>
       <footer>

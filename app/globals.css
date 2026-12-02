@@ -14,8 +14,8 @@ h1,h2{font-family:var(--font-heading);line-height:1.1;margin:0}
 h1{font-size:clamp(2.5rem,7vw,4.7rem);letter-spacing:-.045em}
 h2{font-size:2rem}
 main{padding:30px 0 60px}
-.stats{display:flex;gap:var(--space-6);flex-wrap:wrap;margin:0 0 26px;color:var(--text-muted)}
-.stats strong{color:var(--text-accent);font-size:1.25rem;margin-right:5px}
+.stats{display:flex;gap:var(--space-1) var(--space-4);flex-wrap:wrap;margin:0;padding:0;list-style:none;color:var(--text-muted);font-size:.9rem}
+.stats strong{color:var(--text-accent)}
 .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:14px;margin:var(--space-4) 0 var(--space-2)}
 .filters label{display:grid;gap:5px;font-size:var(--ui-font-control);font-weight:650}
 .ui-field{font:inherit}
@@ -26,8 +26,9 @@ summary:focus-visible{outline-offset:-4px}
 .results-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--target-min);margin-bottom:var(--space-2)}
 #count{margin:0;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .pledge-group{margin-bottom:var(--space-6)}
-.pledge-group>h3{margin:0 0 var(--space-2);font-size:1.125rem}
-.pledge-group>h3 span{color:var(--text-muted);font-weight:500}
+.pledge-group-header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:var(--space-1) var(--space-4);margin-bottom:var(--space-2)}
+.pledge-group-header h2{font-size:1.25rem}
+.pledge-group-header h2 span{color:var(--text-muted);font-weight:500}
 .pledge-group-list,.empty{background:var(--surface-raised);border:1px solid var(--border-subtle);border-radius:var(--radius-panel)}
 .pledge-group-list{overflow:hidden}
 details:not([hidden]) ~ details:not([hidden]){border-top:1px solid var(--border-subtle)}
@@ -39,7 +40,6 @@ details[open] summary::after{content:"−"}
 .title{font-weight:680;overflow-wrap:anywhere}
 .detail{padding:6px var(--space-5) var(--space-5);max-width:900px;overflow-wrap:anywhere}
 .detail p{margin:.6em 0}
-.detail h4{font-size:1.17rem;margin-block:1em}
 .detail ul{padding-left:22px}
 .detail li+li{margin-top:.55em}
 a{color:var(--text-link);text-underline-offset:3px}
