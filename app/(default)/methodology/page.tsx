@@ -14,13 +14,11 @@ export const metadata = trackerMetadata(defaultLocale, false, {
 });
 
 const ratings = {
-  Met: 'The evidence shows the full pledge was delivered by the date assessed.',
-  'Partly met': 'The evidence shows that a substantive part was delivered.',
-  'In progress': 'The evidence shows work underway and the deadline is ahead or unspecified.',
-  'Not met': 'The evidence shows the promised action or result was absent at the deadline or explicitly abandoned.',
-  'Not met by the deadline': 'The promised action or result was absent at the stated deadline. Any later delivery appears in the timeline.',
-  'Insufficient evidence': 'The available evidence cannot establish an outcome.',
-  'Awaiting review': 'The pledge is listed and its evidence review is pending.',
+  Fulfilled: 'The evidence shows the full pledge was delivered by the date assessed.',
+  'In progress': 'The evidence shows work underway or partial delivery, and the deadline is ahead or unspecified.',
+  'Not started': 'The review found no verified work on the specific pledge, and the deadline is ahead or unspecified.',
+  'Partially fulfilled': 'A meaningful part was delivered and the remainder missed its deadline or was dropped.',
+  Unfulfilled: 'The deadline passed or the pledge was explicitly abandoned without meaningful delivery.',
 } satisfies Record<PledgeStatus, string>;
 
 export default function Methodology() {
@@ -34,14 +32,22 @@ export default function Methodology() {
         <h2>What we cover</h2>
         <p>We track independently checkable commitments from Malaysia’s federal election manifestos. Each pledge identifies who made it and cites the original passage. Repeated commitments from the same manifesto share a record. Reviewed pledges also record who was responsible for delivery and what evidence would establish completion.</p>
         <p>We reviewed all 39 policy sections of Pakatan Harapan’s English GE15 manifesto. See the <a href={`${links.github}/blob/HEAD/ge15-pakatan-harapan.md`}>GE15 manifesto checklist</a> for section-by-section coverage and the counting rules.</p>
+        <h2>What counts as evidence</h2>
+        <p>Evidence is a publicly checkable source tied to a date or period that supports a specific claim about a pledge. A bill can show that a change was proposed. A Gazette notice can show when it took effect. A promise about real-world results needs evidence of those results.</p>
+        <p>We mark a pledge fulfilled when the evidence covers all material parts of the promise. Where coverage is limited, the timeline explains what the sources establish and what remains unclear.</p>
         <h2>How we assess delivery</h2>
-        <p>We compare dated sources with the original pledge and its deadline. Budgets, laws, and government announcements can provide evidence of progress. Each is assessed according to what it establishes. We rate promises at their deadline, or at the latest review if the deadline is ahead or unspecified, and document later developments in the same timeline.</p>
+        <p>We compare the evidence with the original pledge and its deadline. We rate promises at their deadline, or at the latest review if the deadline is ahead or unspecified, and document later developments in the same timeline.</p>
+        <p>The timeline can show when the manifesto was published and when the relevant government took office. A deadline comes from the pledge itself. When a term ends, we can assess delivery during that term where the evidence supports a finding.</p>
+        <p>A year marked “No relevant update found” means we checked the sources linked in that entry for developments on the specific pledge. A year without an entry has no documented review in the timeline.</p>
+        <p>A one-off pledge has a defined outcome. A recurring pledge is assessed period by period. Its timeline shows what was upheld, what fell short and where evidence is missing.</p>
+        <p>The election summary groups promises by who made them. The ratings track delivery of the original manifesto commitments. Where sources establish coalition backing or a compromise, we explain it on the pledge.</p>
         <h2>What the ratings mean</h2>
         <dl>
           {(Object.keys(ratings) as PledgeStatus[]).map(status => (
             <div key={status}><dt>{messages.statuses[status]}</dt><dd>{ratings[status]}</dd></div>
           ))}
         </dl>
+        <p>Every indexed pledge in the tracker has a rating. When a review finds no verified work on a pledge, its timeline records relevant findings and their limits. A later review can change the rating when new evidence becomes available.</p>
         <h2>Suggest a correction</h2>
         <p>Include the pledge ID or title, a public source, the date if known, and what the source shows.</p>
         <a className="return-link" href={links.evidence}>{messages.submitEvidence}</a>

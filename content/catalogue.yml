@@ -1,27 +1,298 @@
 elections:
-  GE14:
-    year: 2018
-    archived: true
   GE15:
     year: 2022
+    parliamentaryTerm:
+      number: 15
+      firstMeetingYear: 2022 # https://www.parlimen.gov.my/files/hindex/pdf/DR-19122022.pdf#page=9
+      fullTermEndYear: 2027
+    manifestos:
+      ph:
+        publishedOn: '2022-11-02' # Launch reported in https://www.bernama.com/bm/news.php?id=2134474
+        government:
+          name: Unity Government
+          tookOfficeOn: '2022-11-24'
+          sourceUrl: https://parlimen.gov.my/images/webuser/TITAH_YDPA/TITAH%20PARLIMEN%2015/BI%20TITAH%20DIRAJA%202023.pdf#page=17
 pledgeMakers:
   ph:
     name: Pakatan Harapan
     kind: coalition
-topics:
-  agriculture: Agriculture
-  arts-and-sport: Arts and sport
-  cost-of-living: Cost of living
-  economy: Economy
-  education: Education
-  environment: Environment
-  foreign-affairs: Foreign affairs
-  governance: Governance
-  health: Health
-  housing: Housing
-  infrastructure: Infrastructure
-  labour: Labour
-  public-safety: Public safety
-  rights: Rights and equality
-  social-protection: Social protection
-  transport: Transport
+cap:
+  version: '1.1'
+  source: https://www.comparativeagendas.net/pages/master-codebook
+  majorTopics:
+    '01':
+      label: "Macroeconomics"
+      subtopics:
+        '100': "General"
+        '101': "Interest Rates"
+        '103': "Unemployment Rate"
+        '104': "Monetary Policy"
+        '105': "National Budget"
+        '107': "Tax Code"
+        '108': "Industrial Policy"
+        '110': "Price Control"
+        '199': "Other"
+    '02':
+      label: "Civil Rights"
+      subtopics:
+        '200': "General"
+        '201': "Minority Discrimination"
+        '202': "Gender Discrimination"
+        '204': "Age Discrimination"
+        '205': "Handicap Discrimination"
+        '206': "Voting Rights"
+        '207': "Freedom of Speech"
+        '208': "Right to Privacy"
+        '209': "Anti-Government"
+        '299': "Other"
+    '03':
+      label: "Health"
+      subtopics:
+        '300': "General"
+        '301': "Health Care Reform"
+        '302': "Insurance"
+        '321': "Drug Industry"
+        '322': "Medical Facilities"
+        '323': "Insurance Providers"
+        '324': "Medical Liability"
+        '325': "Manpower"
+        '331': "Disease Prevention"
+        '332': "Infants and Children"
+        '333': "Mental Health"
+        '334': "Long-term Care"
+        '335': "Drug Coverage and Cost"
+        '341': "Tobacco Abuse"
+        '342': "Drug and Alcohol Abuse"
+        '398': "R&D"
+        '399': "Other"
+    '04':
+      label: "Agriculture"
+      subtopics:
+        '400': "General"
+        '401': "Trade"
+        '402': "Subsidies to Farmers"
+        '403': "Food Inspection & Safety"
+        '404': "Food Marketing & Promotion"
+        '405': "Animal and Crop Disease"
+        '408': "Fisheries & Fishing"
+        '498': "R&D"
+        '499': "Other"
+    '05':
+      label: "Labor"
+      subtopics:
+        '500': "General"
+        '501': "Worker Safety"
+        '502': "Employment Training"
+        '503': "Employee Benefits"
+        '504': "Labor Unions"
+        '505': "Fair Labor Standards"
+        '506': "Youth Employment"
+        '529': "Migrant and Seasonal"
+        '599': "Other"
+    '06':
+      label: "Education"
+      subtopics:
+        '600': "General"
+        '601': "Higher"
+        '602': "Elementary & Secondary"
+        '603': "Underprivileged"
+        '604': "Vocational"
+        '606': "Special"
+        '607': "Excellence"
+        '698': "R&D"
+        '699': "Other"
+    '07':
+      label: "Environment"
+      subtopics:
+        '700': "General"
+        '701': "Drinking Water"
+        '703': "Waste Disposal"
+        '704': "Hazardous Waste"
+        '705': "Air Pollution"
+        '707': "Recycling"
+        '708': "Indoor Hazards"
+        '709': "Species & Forest"
+        '711': "Land and Water Conservation"
+        '798': "R&D"
+        '799': "Other"
+    '08':
+      label: "Energy"
+      subtopics:
+        '800': "General"
+        '801': "Nuclear"
+        '802': "Electricity"
+        '803': "Natural Gas & Oil"
+        '805': "Coal"
+        '806': "Alternative & Renewable"
+        '807': "Conservation"
+        '898': "R&D"
+        '899': "Other"
+    '09':
+      label: "Immigration"
+      subtopics:
+        '900': "Immigration"
+    '10':
+      label: "Transportation"
+      subtopics:
+        '1000': "General"
+        '1001': "Mass"
+        '1002': "Highways"
+        '1003': "Air Travel"
+        '1005': "Railroad Travel"
+        '1007': "Maritime"
+        '1010': "Infrastructure"
+        '1098': "R&D"
+        '1099': "Other"
+    '12':
+      label: "Law and Crime"
+      subtopics:
+        '1200': "General"
+        '1201': "Agencies"
+        '1202': "White Collar Crime"
+        '1203': "Illegal Drugs"
+        '1204': "Court Administration"
+        '1205': "Prisons"
+        '1206': "Juvenile Crime"
+        '1207': "Child Abuse"
+        '1208': "Family Issues"
+        '1210': "Criminal & Civil Code"
+        '1211': "Crime Control"
+        '1227': "Police"
+        '1299': "Other"
+    '13':
+      label: "Social Welfare"
+      subtopics:
+        '1300': "General"
+        '1302': "Low-Income Assistance"
+        '1303': "Elderly Assistance"
+        '1304': "Disabled Assistance"
+        '1305': "Volunteer Associations"
+        '1308': "Child Care"
+        '1399': "Other"
+    '14':
+      label: "Housing"
+      subtopics:
+        '1400': "General"
+        '1401': "Community Development"
+        '1403': "Urban Development"
+        '1404': "Rural Housing"
+        '1405': "Rural Development"
+        '1406': "Low-Income Assistance"
+        '1407': "Veterans"
+        '1408': "Elderly"
+        '1409': "Homeless"
+        '1498': "R&D"
+        '1499': "Other"
+    '15':
+      label: "Domestic Commerce"
+      subtopics:
+        '1500': "General"
+        '1501': "Banking"
+        '1502': "Securities & Commodities"
+        '1504': "Consumer Finance"
+        '1505': "Insurance Regulation"
+        '1507': "Bankruptcy"
+        '1520': "Corporate Management"
+        '1521': "Small Businesses"
+        '1522': "Copyrights and Patents"
+        '1523': "Disaster Relief"
+        '1524': "Tourism"
+        '1525': "Consumer Safety"
+        '1526': "Sports Regulation"
+        '1598': "R&D"
+        '1599': "Other"
+    '16':
+      label: "Defense"
+      subtopics:
+        '1600': "General"
+        '1602': "Alliances"
+        '1603': "Intelligence"
+        '1604': "Readiness"
+        '1605': "Nuclear Arms"
+        '1606': "Military Aid"
+        '1608': "Personnel Issues"
+        '1610': "Procurement"
+        '1611': "Installations & Land"
+        '1612': "Reserve Forces"
+        '1614': "Hazardous Waste"
+        '1615': "Civil"
+        '1616': "Civilian Personnel"
+        '1617': "Contractors"
+        '1619': "Foreign Operations"
+        '1620': "Claims against Military"
+        '1698': "R&D"
+        '1699': "Other"
+    '17':
+      label: "Technology"
+      subtopics:
+        '1700': "General"
+        '1701': "Space"
+        '1704': "Commercial Use of Space"
+        '1705': "Science Transfer"
+        '1706': "Telecommunications"
+        '1707': "Broadcast"
+        '1708': "Weather Forecasting"
+        '1709': "Computers"
+        '1798': "R&D"
+        '1799': "Other"
+    '18':
+      label: "Foreign Trade"
+      subtopics:
+        '1800': "General"
+        '1802': "Trade Agreements"
+        '1803': "Exports"
+        '1804': "Private Investments"
+        '1806': "Competitiveness"
+        '1807': "Tariff & Imports"
+        '1808': "Exchange Rates"
+        '1899': "Other"
+    '19':
+      label: "International Affairs"
+      subtopics:
+        '1900': "General"
+        '1901': "Foreign Aid"
+        '1902': "Resources Exploitation"
+        '1905': "Developing Countries"
+        '1906': "International Finance"
+        '1910': "Western Europe"
+        '1921': "Specific Country"
+        '1925': "Human Rights"
+        '1926': "Organizations"
+        '1927': "Terrorism"
+        '1929': "Diplomats"
+        '1999': "Other"
+    '20':
+      label: "Government Operations"
+      subtopics:
+        '2000': "General"
+        '2001': "Intergovernmental Relations"
+        '2002': "Bureaucracy"
+        '2003': "Postal Service"
+        '2004': "Employees"
+        '2005': "Appointments"
+        '2006': "Currency"
+        '2007': "Procurement & Contractors"
+        '2008': "Property Management"
+        '2009': "Tax Administration"
+        '2010': "Scandals"
+        '2011': "Branch Relations"
+        '2012': "Political Campaigns"
+        '2013': "Census & Statistics"
+        '2014': "Capital City"
+        '2015': "Claims against the government"
+        '2030': "National Holidays"
+        '2099': "Other"
+    '21':
+      label: "Public Lands"
+      subtopics:
+        '2100': "General"
+        '2101': "National Parks"
+        '2102': "Indigenous Affairs"
+        '2103': "Public Lands"
+        '2104': "Water Resources"
+        '2105': "Dependencies & Territories"
+        '2199': "Other"
+    '23':
+      label: "Culture"
+      subtopics:
+        '2300': "General"

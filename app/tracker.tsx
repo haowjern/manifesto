@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { enabledLocales, localeConfig, localizedPledgeText, type Locale } from './i18n/messages';
-import { pledges } from './pledges';
+import { enabledLocales, localeConfig, localizedPledgeText, updateHistoryPath, type Locale } from './i18n/messages';
+import { parliamentaryTerms, pledges } from './pledges';
 import { PledgeList } from './pledge-list';
 import { contributionLinks } from './contribution-links';
 import { LanguageSelector } from './ui/language-selector';
@@ -18,13 +18,16 @@ export function Tracker({ locale }: { locale: Locale }) {
     <>
       <header>
         <div className="wrap tracker-header">
-          <LanguageSelector locale={locale} locales={enabledLocales} label={messages.language} />
+          <div className="tracker-header-controls">
+            <Link className="return-link" href={updateHistoryPath(locale)} prefetch={false}>{messages.updateHistory}</Link>
+            <LanguageSelector locale={locale} locales={enabledLocales} label={messages.language} />
+          </div>
           <h1>{messages.title}</h1>
           <p>{messages.description}</p>
         </div>
       </header>
-      <main className="wrap">
-        <PledgeList records={records} locale={locale} messages={messages} />
+      <main className="wrap tracker-main">
+        <PledgeList records={records} parliamentaryTerms={parliamentaryTerms} locale={locale} messages={messages} />
       </main>
       <footer>
         <div className="wrap tracker-footer">

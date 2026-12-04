@@ -3,10 +3,10 @@ import type { PledgeStatus } from '../pledges';
 import { cn } from '@/lib/utils';
 
 const statusStyles: Partial<Record<PledgeStatus, string>> = {
-  Met: 'bg-status-success text-status-success-foreground',
-  'Partly met': 'bg-status-partial text-status-partial-foreground',
-  'Not met': 'bg-status-missed text-status-missed-foreground',
-  'Not met by the deadline': 'bg-status-missed text-status-missed-foreground',
+  Fulfilled: 'bg-status-success text-status-success-foreground',
+  'In progress': 'bg-status-progress text-status-progress-foreground',
+  'Partially fulfilled': 'bg-status-progress text-status-progress-foreground',
+  Unfulfilled: 'bg-status-missed text-status-missed-foreground',
 };
 
 export function Badge({ children, status }: { children: ReactNode; status: PledgeStatus }) {

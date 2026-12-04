@@ -4,8 +4,6 @@ The tracker starts with federal election manifestos. Budgets, laws and governmen
 
 - [GE15 · Pakatan Harapan](ge15-pakatan-harapan.md) records the full review of all 39 policy sections of the coalition's English manifesto. The checklist links to each pledge and explains how repeats and overlapping commitments were counted.
 
-[GE14 · Pakatan Harapan’s first 100 days](ge14-first-100-days.md) is archived in the repository while the public tracker focuses on GE15.
-
 ## Preview the tracker
 
 With Node.js 22, run `npm ci` and then `npm run dev`. Open the local URL printed by Next.js. Run `npm run build` to type-check and export the static site to `out/`. Next.js validates and reads the individual records under [`content/pledges/`](content/pledges) when building the page.
@@ -44,19 +42,34 @@ The site footer links to the repository and evidence issue form. Local previews 
 
 ## How to update a pledge
 
-1. Add the election year or pledge maker to [`content/catalogue.yml`](content/catalogue.yml) if needed. Remove `archived: true` to restore an election to the public tracker. Reuse a topic from that file whenever it fits. A shared coalition pledge belongs to the coalition. A pledge from a member party’s own manifesto belongs to that party.
+1. Add the election year or pledge maker to [`content/catalogue.yml`](content/catalogue.yml) if needed. A shared coalition pledge belongs to the coalition. A pledge from a member party’s own manifesto belongs to that party.
 2. Create one Markdown file per independently assessable promise under `content/pledges/<election>/<pledge-maker>/`. Use the permanent ID as the filename and keep it when editing the title. Record one primary topic and cite the original document, page or item, and language. Keep the source reference if several records come from the same manifesto passage. See an [existing record](content/pledges/ge15/ph/ge15-introduce-a-political-financing-law.md).
-3. Add dated evidence as Markdown bullets with a summary and public links. Distinguish announcements, funding, legal changes and delivery. Identify an agency when it reports its own results. Use the prose above the timeline for source wording or scope notes.
-4. Add a delivery test and an assessment when the evidence has been reviewed. Give the rating a rationale and an assessment date, or use `atDeadline: true` with the pledge’s recorded deadline. Records without an assessment show **Awaiting review**. Keep subsequent developments in the same evidence timeline.
+3. Add dated evidence as Markdown bullets in oldest-to-newest order with a summary and public links. The site displays the latest entries first. Distinguish announcements, funding, legal changes and delivery. Identify an agency when it reports its own results. Use the prose above the timeline for source wording or scope notes.
+4. To publish a pledge, add a delivery test, a review process, and an assessment with a supported `status`. Give the rating a rationale and an assessment date, or use `atDeadline: true` with the pledge’s recorded deadline. Keep subsequent developments in the same evidence timeline.
+
+Use `manifestoReason` for a short paraphrase of the party’s stated rationale, supported by the manifesto citation. Record the delivery date and any context readers need to understand the rating in the timeline.
+
+Use `deliveryTest` for the standard a pledge must meet and `reviewProcess` for the sources and checks used to assess it. Record the findings in the evidence timeline. See the [contributor guidance and example](CONTRIBUTING.md#write-the-delivery-test-and-review-process).
+
+Pledges default to `type: one-off`. Use `type: recurring` for commitments that need repeated checks, and record findings and a source for each period in `recurringReview`. For the festive food pledge, record supplier coordination and food availability separately.
+
+Use `coalitionContext` for a sourced explanation of government backing, a compromise or a shared delivery decision. Include a `summary` and a public `source` URL. Keep the original manifesto maker and rate delivery against the original promise.
+
+### Categorise a pledge
+
+Set `capSubtopic` to one quoted code from the [Comparative Agendas Project Master Codebook](https://www.comparativeagendas.net/pages/master-codebook). Choose the code that best describes the promised action and keep the original manifesto headings in the source references. For example, a paddy price subsidy uses `capSubtopic: '402'` (Subsidies to Farmers).
+
+The versioned codebook in `content/catalogue.yml` supplies both labels and the parent topic. The tracker groups pledges by major topic, and the Topic filter accepts either a major topic or a subtopic. CAP codes support browsing and search.
 
 | Rating | When to use it |
 | --- | --- |
-| Met | The available evidence supports delivery of the full pledge by the date being assessed. |
-| Partly met | The evidence supports delivery of a substantive part by that date. |
-| In progress | The evidence shows work underway and the deadline is ahead or unspecified. |
-| Not met | The evidence shows the promised action or result was absent at the deadline or explicitly abandoned. |
-| Insufficient evidence | The evidence reviewed cannot establish an outcome. |
-| Awaiting review | The pledge is indexed and the evidence review is pending. |
+| Fulfilled | The available evidence supports delivery of the full pledge by the date being assessed. |
+| In progress | The evidence shows work underway or partial delivery, and the deadline is ahead or unspecified. |
+| Not started | A documented review found no verified work on the specific pledge, and the deadline is ahead or unspecified. |
+| Partially fulfilled | A meaningful part was delivered and the remainder missed its deadline or was dropped. |
+| Unfulfilled | The deadline passed or the pledge was explicitly abandoned without meaningful delivery. |
+
+Every indexed pledge has an `assessment.status`. For **Not started**, document what the review checked and cite the sources that establish the current position.
 
 ## License
 
