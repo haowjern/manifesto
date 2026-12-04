@@ -7,7 +7,6 @@ import { defaultLocale, type Locale, type Messages, type localizedPledgeText } f
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { NativeSelect } from './ui/native-select';
-import { Badge } from './ui/badge';
 import { parseTimelineEntry, readTimelineMilestone, timelineSortDate } from './pledge-timeline';
 import { normalizePledgeStatus } from './pledge-status';
 
@@ -43,14 +42,54 @@ type ElectionNavigation = {
 };
 
 function TopicNavigation({ elections, label }: { elections: ElectionNavigation[]; label: string }) {
-  function renderLinks() {
+  const [currentTopic, setCurrentTopic] = useState('');
+  const topicIds = elections.flatMap(election => election.topics.map(topic => topic.id)).join(' ');
+
+  useEffect(() => {
+    const sections = topicIds.split(' ').flatMap(id => {
+      const section = document.getElementById(id)?.closest('.pledge-topic');
+      return section ? [{ id, section }] : [];
+    });
+    let frame = 0;
+    function updateCurrentTopic() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const current = sections.find(({ section }) => {
+          const { top, bottom } = section.getBoundingClientRect();
+          return top <= 72 && bottom > 72;
+        });
+        setCurrentTopic(current?.id ?? '');
+      });
+    }
+    const observer = new ResizeObserver(updateCurrentTopic);
+    const results = document.getElementById('list');
+    if (results) observer.observe(results);
+    window.addEventListener('scroll', updateCurrentTopic, { passive: true });
+    window.addEventListener('resize', updateCurrentTopic);
+    updateCurrentTopic();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', updateCurrentTopic);
+      window.removeEventListener('resize', updateCurrentTopic);
+      window.cancelAnimationFrame(frame);
+    };
+  }, [topicIds]);
+
+  function renderLinks(markCurrent = false) {
     return (
       <ul className="topic-navigation-links" role="list">
           {elections.map(election => (
             <li key={election.id}>
               <a className="topic-navigation-election" href={`#${election.id}`}>{election.label}</a>
               <ul className="topic-navigation-topics" role="list">
-                {election.topics.map(topic => <li key={topic.id}><a href={`#${topic.id}`}>{topic.label}</a></li>)}
+                {election.topics.map(topic => (
+                  <li key={topic.id}>
+                    <a href={`#${topic.id}`} aria-current={markCurrent && topic.id === currentTopic ? 'location' : undefined}>
+                      {topic.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </li>
           ))}
@@ -61,7 +100,7 @@ function TopicNavigation({ elections, label }: { elections: ElectionNavigation[]
     return (
       <nav className="topic-navigation" aria-label={label}>
         <div className="topic-navigation-desktop">
-          {renderLinks()}
+          {renderLinks(true)}
         </div>
         <details className="topic-navigation-mobile" onClick={event => {
           if (event.target instanceof HTMLAnchorElement
@@ -203,7 +242,7 @@ function PledgeRow({ record, hidden, open, onToggle, messages, locale, grouped }
           onToggle();
         }}>
           <span className="title" lang={title.language}>{title.text}</span>
-          <Badge status={pledge.status}>{messages.statuses[pledge.status]}</Badge>
+          <span className="pledge-status" data-status={pledge.status}>{messages.statuses[pledge.status]}</span>
         </summary>
         <div className="detail">
           <dl className="pledge-details">

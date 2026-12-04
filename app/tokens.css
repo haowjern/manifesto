@@ -19,21 +19,15 @@
 
   --status-neutral-surface: #eef2f6;
   --status-neutral-text: #334155;
-  --status-success-surface: #dbeafe;
   --status-success-accent: var(--header-surface);
-  --status-success-text: var(--status-success-accent);
   --status-success-highlight: #1e3a8a;
-  --status-progress-surface: #fff1c9;
   --status-progress-highlight: var(--flag-yellow);
-  --status-progress-text: #654900;
   --status-progress-accent: #935b00;
-  --status-missed-surface: #f9e3df;
   --status-missed-text: #792e22;
 
   --font-body: system-ui, sans-serif;
   --font-heading: Georgia, serif;
   --ui-font-control: .9rem;
-  --ui-font-badge: .875rem;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -69,11 +63,5 @@
   --color-popover-foreground: var(--text-primary);
   --color-card: var(--surface-raised);
   --color-card-foreground: var(--text-primary);
-  --color-status-success: var(--status-success-surface);
-  --color-status-success-foreground: var(--status-success-text);
-  --color-status-progress: var(--status-progress-surface);
-  --color-status-progress-foreground: var(--status-progress-text);
-  --color-status-missed: var(--status-missed-surface);
-  --color-status-missed-foreground: var(--status-missed-text);
   --radius-lg: var(--radius-control);
 }

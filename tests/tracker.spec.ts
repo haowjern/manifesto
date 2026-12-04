@@ -18,6 +18,7 @@ test('opens the pledge update history from the header and links to an expanded p
   await expect(banner.getByRole('link', { name: 'OpenManifesto' })).toHaveAttribute('href', '/');
   await expect(banner.getByText(description, { exact: true })).toBeVisible();
   const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: 'Back to the pledge tracker' })).toHaveAttribute('href', '/');
   await expect(main.getByRole('heading', { level: 1, name: 'Update history', exact: true })).toBeVisible();
   const history = main.locator('.update-list > li');
   await expect(history).toHaveCount(pledgeUpdates.length);
@@ -37,9 +38,13 @@ test('serves English by default and shows only enabled languages', async ({ page
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page).toHaveTitle('OpenManifesto');
     const language = page.getByRole('combobox', { name: 'Language', exact: true });
-    await expect(language).toBeVisible();
-    await expect(language).toHaveValue('en');
-    await expect(language.getByRole('option')).toHaveCount(enabledLocales.length);
+    if (enabledLocales.length > 1) {
+      await expect(language).toHaveValue('en');
+      await expect(language.getByRole('option')).toHaveCount(enabledLocales.length);
+    } else {
+      await expect(language).toHaveCount(0);
+      await expect(page.getByRole('banner').getByText('English', { exact: true })).toBeVisible();
+    }
   }
   if (!isEnabledLocale('ms')) {
     const response = await page.goto('/ms/');
@@ -118,7 +123,9 @@ test('shows the festive food pledge in progress and documents each completed per
   const pledge = page.locator('#ge15-coordinate-with-suppliers-to-prevent-food-shortages-including-during-festive-seasons');
   await page.getByRole('combobox', { name: 'Status', exact: true }).selectOption('In progress');
   await expect(pledge.locator('summary').getByText('In progress', { exact: true })).toBeVisible();
-  await expect(pledge.locator('summary [data-status="In progress"]')).toHaveCSS('background-color', 'rgb(255, 241, 201)');
+  const rowStatus = pledge.locator('summary .pledge-status');
+  await expect(rowStatus).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  expect(await rowStatus.evaluate(label => getComputedStyle(label, '::before').backgroundColor)).toBe('rgb(255, 204, 0)');
   await expect(pledge.locator('summary').getByText('Recurring pledge', { exact: true })).toHaveCount(0);
   await pledge.locator(':scope > summary').click();
   await expect(pledge.getByText('Assessed through Deepavali 2026')).toHaveCount(0);
@@ -211,6 +218,10 @@ test('jumps to visible topics with the desktop sidebar and mobile menu', async (
   await expect(page).toHaveURL(/#topic-ge15-06$/);
   await expect(education).toBeInViewport();
   await expect(education).toBeFocused();
+  await expect(nav.getByRole('link', { name: 'Education', exact: true })).toHaveAttribute('aria-current', 'location');
+  await page.getByRole('heading', { name: 'Health', level: 3, exact: true })
+    .evaluate(heading => heading.scrollIntoView());
+  await expect(nav.getByRole('link', { name: 'Health', exact: true })).toHaveAttribute('aria-current', 'location');
   await electionLink.click();
   await expect(page).toHaveURL(/#ge15$/);
   await expect(page.getByRole('heading', { name: 'GE15 · 2022', exact: true })).toBeFocused();
@@ -398,6 +409,8 @@ test('opens the rating methodology from the footer', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('contentinfo').getByRole('link', { name: 'How we rate pledges' }).click();
   await expect(page).toHaveURL(/\/methodology\/$/);
+  await expect(page.getByRole('banner').getByRole('link', { name: 'OpenManifesto' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('main').getByRole('heading', { level: 1, name: 'How we rate pledges' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'What the ratings mean' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'CC BY 4.0' })).toBeVisible();
   await page.getByRole('link', { name: 'Back to the pledge tracker' }).click();

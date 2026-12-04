@@ -3,6 +3,7 @@ import { localeConfig, localePath, updateHistoryPath, type Locale } from './i18n
 import { pledges } from './pledges';
 import { pledgeUpdates, type PledgeUpdate } from './pledge-updates';
 import { trackerMetadata } from './seo';
+import { TrackerHeader } from './tracker-header';
 
 const publicPledgeIds = new Set(pledges.map(pledge => pledge.id));
 
@@ -63,13 +64,9 @@ export function UpdateHistory({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <header>
-        <div className="wrap">
-          <Link className="tracker-brand" href={localePath(locale)}>{messages.title}</Link>
-          <p>{messages.description}</p>
-        </div>
-      </header>
-      <main className="wrap update-history">
+      <TrackerHeader locale={locale} page="updates" />
+      <main className="wrap tracker-info-page update-history">
+        <Link className="return-link" href={localePath(locale)}>{messages.backToTracker}</Link>
         <h1>{messages.updateHistory}</h1>
         <p>{messages.updateHistoryDescription}</p>
         {pledgeUpdates.length
