@@ -7,6 +7,27 @@ const electionHeadings = [...new Map(pledges.map(({ election, year }) => [electi
   .sort(([, a], [, b]) => b - a)
   .map(([election, year]) => `${election} · ${year}`);
 const multipleElections = electionHeadings.length > 1;
+const multipleParties = new Set(pledges.map(pledge => pledge.pledgedBy)).size > 1;
+
+test('filters pledges by coalition and restores the selection from the URL', async ({ page }) => {
+  await page.goto('/');
+  const party = page.getByRole('combobox', { name: 'Party or coalition' });
+  const bn = pledges.filter(pledge => pledge.pledgedBy === 'bn');
+  await party.selectOption({ label: 'Barisan Nasional' });
+  await expect(page).toHaveURL(/\?party=bn$/);
+  await expect(page.locator('#count')).toHaveText(`Showing ${bn.length} of ${pledges.length} pledges`);
+  await expect(page.getByRole('group', { name: /^Pakatan Harapan ·/ })).toHaveCount(0);
+
+  await page.getByRole('combobox', { name: 'Status' }).selectOption('Fulfilled');
+  await page.reload();
+  await expect(party).toHaveValue('bn');
+  const fulfilled = bn.filter(pledge => pledge.status === 'Fulfilled');
+  await expect(page.locator('#count')).toHaveText(`Showing ${fulfilled.length} of ${pledges.length} pledges`);
+  await expect(page.locator('#list summary:visible .pledge-maker')).toHaveText(fulfilled.map(() => 'Barisan Nasional'));
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(party).toHaveValue('');
+  expect(new URL(page.url()).search).toBe('');
+});
 
 test('opens the pledge update history from the header and links to an expanded pledge', async ({ page }) => {
   test.skip(!pledgeUpdates.length, 'The update history needs a Git checkout.');
@@ -420,6 +441,10 @@ test('can reach the filters and open a pledge with the keyboard', async ({ page 
     await expect(page.getByRole('combobox', { name: 'Election' })).toBeFocused();
     await page.keyboard.press('Tab');
   }
+  if (multipleParties) {
+    await expect(page.getByRole('combobox', { name: 'Party or coalition' })).toBeFocused();
+    await page.keyboard.press('Tab');
+  }
   await expect(page.getByRole('combobox', { name: 'Topic' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('combobox', { name: 'Status' })).toBeFocused();
@@ -465,7 +490,7 @@ test.describe('narrow touch viewport', () => {
   test('fits the filters and an expanded pledge on screen', async ({ page }) => {
     await page.goto('/');
     const controls = page.locator('.filters input, .filters select');
-    await expect(controls).toHaveCount(multipleElections ? 4 : 3);
+    await expect(controls).toHaveCount(3 + Number(multipleElections) + Number(multipleParties));
     for (const control of await controls.all()) {
       const bounds = await control.boundingBox();
       expect(bounds?.width).toBeGreaterThanOrEqual(44);

@@ -31,6 +31,8 @@ const english = {
   searchPlaceholder: 'Search by keyword',
   election: 'Election',
   allElections: 'All elections',
+  party: 'Party or coalition',
+  allParties: 'All parties and coalitions',
   status: 'Status',
   allStatuses: 'All statuses',
   topic: 'Topic',

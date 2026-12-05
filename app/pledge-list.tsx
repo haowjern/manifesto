@@ -341,6 +341,7 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
 }) {
     const [search, setSearch] = useState('');
     const [election, setElection] = useState('');
+    const [party, setParty] = useState('');
     const [status, setStatus] = useState('');
     const [topic, setTopic] = useState('');
     const [openPledges, setOpenPledges] = useState<string[]>([]);
@@ -352,6 +353,7 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
         const { search, hash } = window.location;
         const params = new URLSearchParams(search);
         const election = params.get('election') ?? '';
+        const party = params.get('party') ?? '';
         const status = normalizePledgeStatus(params.get('status') ?? '');
         const topic = params.get('topic') ?? '';
         const id = hash.slice(1);
@@ -359,6 +361,7 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
         const headingId = /^(ge\d+|topic-ge\d+-\d{2})$/.test(id) ? id : '';
         setSearch(params.get('q') ?? '');
         setElection(records.some(({ pledge }) => pledge.election === election) ? election : '');
+        setParty(records.some(({ pledge }) => pledge.pledgedBy === party) ? party : '');
         setStatus(typeof status === 'string' && records.some(({ pledge }) => pledge.status === status) ? status : '');
         setTopic(records.some(({ pledge }) => pledge.cap.majorCode === topic || pledge.capSubtopic === topic) ? topic : '');
         setScrollTarget(openId || headingId);
@@ -388,6 +391,9 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
     }
     const elections = [...groups.entries()].sort(([, a], [, b]) => b.year - a.year);
     const multipleElections = elections.length > 1;
+    const parties = [...new Map(records.map(({ pledge }) => [pledge.pledgedBy, pledge.pledgeMaker.name]))]
+      .sort(([, a], [, b]) => a.localeCompare(b, locale));
+    const multipleParties = parties.length > 1;
     const statusLabels = Object.entries(messages.statuses);
     const statuses = new Set(records.map(({ pledge }) => pledge.status));
     const topics = new Map<string, { label: string; subtopics: Map<string, string> }>();
@@ -402,6 +408,7 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
       const text = [pledge.title, title.text, pledge.election, pledge.year,
         pledge.pledgeMaker.name, pledge.pledgedBy, majorLabel, subtopicLabel].join(' ').toLocaleLowerCase(locale);
       if ((election && pledge.election !== election) || (status && pledge.status !== status)
+        || (party && pledge.pledgedBy !== party)
         || !terms.every(term => text.includes(term))) continue;
 
       topicCounts.set(majorCode, (topicCounts.get(majorCode) ?? 0) + 1);
@@ -430,9 +437,10 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
     function clearFilters() {
       setSearch('');
       setElection('');
+      setParty('');
       setStatus('');
       setTopic('');
-      writeTrackerUrl({ q: '', election: '', status: '', topic: '' });
+      writeTrackerUrl({ q: '', election: '', party: '', status: '', topic: '' });
       searchField.current?.focus();
     }
 
@@ -455,7 +463,7 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
 
     return (
       <>
-        <div className={multipleElections ? 'filters' : 'filters filters-single-election'}>
+        <div className="filters">
           <label>
             {messages.search}
             <Input ref={searchField} type="search" placeholder={messages.searchPlaceholder}
@@ -473,6 +481,18 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
               }}>
                 <option value="">{messages.allElections}</option>
                 {elections.map(([value]) => <option key={value}>{value}</option>)}
+              </NativeSelect>
+            </label>
+          )}
+          {multipleParties && (
+            <label>
+              <span id="party-label">{messages.party}</span>
+              <NativeSelect aria-labelledby="party-label" value={party} onChange={event => {
+                setParty(event.target.value);
+                writeTrackerUrl({ party: event.target.value });
+              }}>
+                <option value="">{messages.allParties}</option>
+                {parties.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
               </NativeSelect>
             </label>
           )}
@@ -507,7 +527,7 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
         </div>
         <div className="results-bar">
           <p id="count" aria-live="polite">{resultCount}</p>
-          {(search || election || status || topic) && <Button variant="outline" onClick={clearFilters}>{messages.clearFilters}</Button>}
+          {(search || election || party || status || topic) && <Button variant="outline" onClick={clearFilters}>{messages.clearFilters}</Button>}
         </div>
         <div className="pledge-topic-layout">
           {showNavigation && <TopicNavigation elections={navigationElections} label={messages.topicNavigation} />}
@@ -539,7 +559,7 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
                       .replace('{end}', String(term.fullTermEndYear))}</p>}
                   </div>
                 </div>
-                {[...byMaker].sort(([, a], [, b]) =>
+                {[...byMaker].filter(([maker]) => !party || maker === party).sort(([, a], [, b]) =>
                   (a[0].manifesto?.publishedOn ?? '').localeCompare(b[0].manifesto?.publishedOn ?? '')
                   || a[0].pledgeMaker.name.localeCompare(b[0].pledgeMaker.name, locale)
                 ).map(([maker, pledges]) => {

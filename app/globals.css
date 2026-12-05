@@ -27,7 +27,8 @@ main{padding:30px 0 60px}
 :is(.status-bar,.stats,.pledge-group-list summary)>[data-status="Partially fulfilled"]{--status-segment:var(--status-progress-accent)}
 :is(.status-bar,.stats,.pledge-group-list summary)>[data-status="Unfulfilled"]{--status-segment:var(--status-missed-text)}
 .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:14px;margin:var(--space-4) 0 var(--space-2)}
-.filters-single-election{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}
+.filters:where(:not(:has(> label:nth-child(4)))){grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}
+.filters:where(:has(> label:nth-child(5))){grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr))}
 .filters label{display:grid;gap:5px;font-size:var(--ui-font-control);font-weight:650}
 .ui-field{font:inherit}
 [data-slot="button"]{font-family:inherit;cursor:pointer}
@@ -144,7 +145,7 @@ footer{border-top:1px solid var(--border-subtle);padding:var(--space-5) 0;color:
 .methodology dd{margin-inline-start:0}
 @media(max-width:650px){
   header{padding:34px 0 30px}
-  .filters,.filters-single-election{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ui-field{font-size:1rem}
   .filters label:first-child{grid-column:1/-1}
   .pledge-group-list summary{grid-template-columns:minmax(0,1fr) 18px;gap:6px 10px;padding:13px}
