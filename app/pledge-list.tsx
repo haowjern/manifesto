@@ -8,7 +8,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { NativeSelect } from './ui/native-select';
 import { parseTimelineEntry, readTimelineMilestone, timelineSortDate } from './pledge-timeline';
-import { normalizePledgeStatus } from './pledge-status';
+import { normalizePledgeStatus, pledgeStatuses } from './pledge-status';
 
 type LocalizedText = ReturnType<typeof localizedPledgeText>;
 type PledgeRecord = { pledge: Pledge; title: LocalizedText; detail: LocalizedText };
@@ -394,7 +394,7 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
     const parties = [...new Map(records.map(({ pledge }) => [pledge.pledgedBy, pledge.pledgeMaker.name]))]
       .sort(([, a], [, b]) => a.localeCompare(b, locale));
     const multipleParties = parties.length > 1;
-    const statusLabels = Object.entries(messages.statuses);
+    const statusLabels = pledgeStatuses.map(status => [status, messages.statuses[status]] as const);
     const statuses = new Set(records.map(({ pledge }) => pledge.status));
     const topics = new Map<string, { label: string; subtopics: Map<string, string> }>();
     const topicCounts = new Map<string, number>();
@@ -520,7 +520,7 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
               writeTrackerUrl({ status: event.target.value });
             }}>
               <option value="">{messages.allStatuses}</option>
-              {statusLabels.map(([value, label]) => statuses.has(value as Pledge['status']) &&
+              {statusLabels.map(([value, label]) => statuses.has(value) &&
                 <option key={value} value={value}>{label}</option>)}
             </NativeSelect>
           </label>

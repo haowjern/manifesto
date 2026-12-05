@@ -65,9 +65,9 @@ const english = {
   submitEvidence: 'Submit evidence',
   statuses: {
     Fulfilled: 'Fulfilled',
+    'Partially fulfilled': 'Partially fulfilled',
     'In progress': 'In progress',
     'Not started': 'Not started',
-    'Partially fulfilled': 'Partially fulfilled',
     Unfulfilled: 'Unfulfilled',
   } satisfies Record<PledgeStatus, string>,
 };

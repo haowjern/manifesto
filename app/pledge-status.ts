@@ -1,5 +1,5 @@
 export const pledgeStatuses = [
-  'Fulfilled', 'In progress', 'Not started', 'Partially fulfilled', 'Unfulfilled',
+  'Fulfilled', 'Partially fulfilled', 'In progress', 'Not started', 'Unfulfilled',
 ] as const;
 
 export function normalizePledgeStatus(status: unknown) {

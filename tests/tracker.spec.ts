@@ -79,7 +79,7 @@ test('combines available filters and shows status totals for each public electio
   const results = page.getByRole('region', { name: 'Pledge results' });
   await expect(results.getByRole('heading', { level: 2 })).toHaveText(electionHeadings);
   await expect(results.getByText('Parliament 15 · 2022–2027 if it serves a full term')).toBeVisible();
-  const statusLabels = ['Fulfilled', 'In progress', 'Not started', 'Partially fulfilled', 'Unfulfilled'];
+  const statusLabels = ['Fulfilled', 'Partially fulfilled', 'In progress', 'Not started', 'Unfulfilled'];
   const manifestoSummary = (election: string, maker: string) => results.getByRole('region', { name: new RegExp(`^${election}`) })
     .getByRole('group', { name: new RegExp(`^${maker} ·`) });
   const statusSummary = (election: string, maker: string) => manifestoSummary(election, maker)
@@ -95,6 +95,10 @@ test('combines available filters and shows status totals for each public electio
   for (const manifesto of new Set(pledges.map(pledge => `${pledge.election}:${pledge.pledgeMaker.name}`))) {
     const [election, maker] = manifesto.split(':');
     await expect(statusSummary(election, maker)).toHaveText(expectedStatusTotals(election, maker));
+    const segments = manifestoSummary(election, maker).locator('.status-bar > span');
+    const segmentStatuses = await segments.evaluateAll(elements => elements.map(element => element.getAttribute('data-status')));
+    expect(segmentStatuses).toEqual(statusLabels.filter(status =>
+      pledges.some(pledge => pledge.election === election && pledge.pledgeMaker.name === maker && pledge.status === status)));
   }
   const manifesto = results.getByRole('group', {
     name: `Pakatan Harapan · ${pledges.filter(pledge => pledge.election === 'GE15' && pledge.pledgedBy === 'ph').length} manifesto pledges`,
