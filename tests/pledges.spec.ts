@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { stringify } from 'yaml';
 import { draftPledgeIds, parsePledge, pledges } from '../app/pledges';
 import { localizedPledgeText } from '../app/i18n/messages';
+import { parseTimelineEntry, readTimelineMilestone, timelineSortDate } from '../app/pledge-timeline';
 
 const sample = {
   id: 'ge15-restore-act',
@@ -21,6 +22,23 @@ test('publishes GE15 pledges with unique IDs and HTTPS sources', () => {
   expect(new Set(pledges.map(pledge => pledge.id)).size).toBe(pledges.length);
   expect(pledges.every(pledge => pledge.sources.every(source => source.url.startsWith('https://')))).toBe(true);
   expect(pledges.every(pledge => pledge.assessment?.status && !draftPledgeIds.has(pledge.id))).toBe(true);
+});
+
+test('maps all 99 PADU offers to assessed pledges with sourced annual coverage', () => {
+  const padu = pledges.filter(pledge => pledge.election === 'GE15' && pledge.pledgedBy === 'bn');
+  const offerReferences = new Set(padu.flatMap(pledge => pledge.sources.map(source => source.reference)));
+  expect(offerReferences).toEqual(new Set(Array.from({ length: 99 }, (_, index) => `Offer ${index + 1}`)));
+  for (const pledge of padu) {
+    const entries = pledge.detail.split('\n').filter(line => line.startsWith('- ')).map(parseTimelineEntry);
+    const dates = entries.map(entry => timelineSortDate(entry.date));
+    expect(dates, pledge.id).toEqual([...dates].sort((a, b) => a - b));
+    expect(entries.every((entry, index) => dates[index] > 0 && entry.citations), pledge.id).toBe(true);
+    const delivery = entries.find(entry => readTimelineMilestone(entry.summary).status === 'Fulfilled');
+    const finalYear = Math.floor(timelineSortDate(delivery?.date ?? pledge.assessment?.asOf) / 10000);
+    for (let year = 2022; year <= finalYear; year++) {
+      expect(dates.some(date => Math.floor(date / 10000) === year), `${pledge.id}, ${year}`).toBe(true);
+    }
+  }
 });
 
 test('parses unrated draft records and keeps IDs stable when titles change', () => {

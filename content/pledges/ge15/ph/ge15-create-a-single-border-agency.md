@@ -20,7 +20,7 @@ assessment:
   rationale: "Act 860 established the Malaysia Border Control and Protection Agency, which took over border operations in phases."
 ---
 
-- **2023:** No relevant update found. The border agency’s published history records a preparatory nucleus team from 2021 and the approval of the policy framework in January 2024. It lists no agency launch in 2023. [Border agency history (English)](https://akps.my/en/sejarah)
+- **2023:** No relevant update found. The border agency’s published history records a preparatory nucleus team from 2021 and the approval of the policy framework in January 2024. It lists no agency launch in 2023. [Border agency history (Malay)](https://mcba.moha.gov.my/ms/maklumat-korporat/sejarah.html)
 - **17 October 2024:** **In progress.** The Malaysia Border Control and Protection Agency Act 2024 was gazetted as Act 860. The agency’s history records its subsequent operational rollout. [Ministry of Home Affairs, agency history (Malay)](https://mcba.moha.gov.my/ms/maklumat-korporat/sejarah.html)
 - **1 January 2025:** **Fulfilled.** The agency began pilot operations. [Agency history (Malay)](https://mcba.moha.gov.my/ms/maklumat-korporat/sejarah.html)
-- **1 February 2025:** The agency expanded operations to 21 additional entry points. [Home Ministry account, p. 4 (Malay)](https://mcba.moha.gov.my/images/Teks%20Ucapan/Teks%20Ucapan%20MDN%20-%20Majlis%20Hari%20Raya%20AKPS%202025.pdf#page=4)
+- **1 February 2025:** The agency expanded operations to 21 additional entry points. [Home Ministry account, p. 4 (Malay)](https://mcba.moha.gov.my/images/Teks%20Ucapan%20MDN%20-%20Majlis%20Hari%20Raya%20AKPS%202025.pdf#page=4)

@@ -33,8 +33,8 @@ export default function Methodology() {
         <h1>{messages.methodology}</h1>
         <div className="methodology">
           <h2>What we cover</h2>
-          <p>We track independently checkable commitments from Malaysia’s federal election manifestos. Each pledge identifies who made it and cites the original passage. Repeated commitments from the same manifesto share a record. Reviewed pledges also record who was responsible for delivery and what evidence would establish completion.</p>
-          <p>We reviewed all 39 policy sections of Pakatan Harapan’s English GE15 manifesto. See the <a href={`${links.github}/blob/HEAD/ge15-pakatan-harapan.md`}>GE15 manifesto checklist</a> for section-by-section coverage and the counting rules.</p>
+          <p>We track independently checkable commitments from Malaysia’s federal election manifestos. Each pledge identifies who made it, cites the original passage and explains what evidence would establish delivery. Repeated commitments from the same manifesto share a record.</p>
+          <p>The GE15 coverage checklists map all 39 policy sections in <a href={`${links.github}/blob/HEAD/ge15-pakatan-harapan.md`}>Pakatan Harapan’s manifesto</a> and all 99 numbered offers in <a href={`${links.github}/blob/HEAD/ge15-barisan-nasional.md`}>Barisan Nasional’s PADU manifesto</a> to the pledges shown here.</p>
           <h2>What counts as evidence</h2>
           <p>Evidence is a publicly checkable source tied to a date or period that supports a specific claim about a pledge. A bill can show that a change was proposed. A Gazette notice can show when it took effect. A promise about real-world results needs evidence of those results.</p>
           <p>We mark a pledge fulfilled when the evidence covers all material parts of the promise. Where coverage is limited, the timeline explains what the sources establish and what remains unclear.</p>

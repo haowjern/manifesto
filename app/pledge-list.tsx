@@ -171,9 +171,9 @@ function EvidenceContent({ summary, citations }: ReturnType<typeof parseTimeline
     );
 }
 
-function PledgeRow({ record, hidden, open, onToggle, messages, locale, grouped }: {
+function PledgeRow({ record, hidden, open, onToggle, messages, locale, grouped, showMaker }: {
     record: PledgeRecord; hidden: boolean; open: boolean; onToggle: () => void; messages: Messages; locale: Locale;
-    grouped: boolean;
+    grouped: boolean; showMaker: boolean;
 }) {
     const { pledge, title, detail } = record;
     const TimelineHeading = grouped ? 'h5' : 'h4';
@@ -241,7 +241,10 @@ function PledgeRow({ record, hidden, open, onToggle, messages, locale, grouped }
           event.preventDefault();
           onToggle();
         }}>
-          <span className="title" lang={title.language}>{title.text}</span>
+          <span>
+            <span className="title" lang={title.language}>{title.text}</span>
+            {showMaker && <span className="pledge-maker">{pledge.pledgeMaker.name}</span>}
+          </span>
           <span className="pledge-status" data-status={pledge.status}>{messages.statuses[pledge.status]}</span>
         </summary>
         <div className="detail">
@@ -439,12 +442,13 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
       writeTrackerUrl({}, next.at(-1) ?? '');
     }
 
-    function renderRows(records: PledgeRecord[], grouped: boolean) {
+    function renderRows(records: PledgeRecord[], grouped: boolean, showMaker: boolean) {
       return (
         <div className="pledge-group-list" hidden={!records.some(({ pledge }) => matches.has(pledge.id))}>
           {records.map(record => <PledgeRow key={record.pledge.id} record={record}
             open={openPledges.includes(record.pledge.id)} onToggle={() => togglePledge(record.pledge.id)}
-            messages={messages} locale={locale} hidden={!matches.has(record.pledge.id)} grouped={grouped} />)}
+            messages={messages} locale={locale} hidden={!matches.has(record.pledge.id)}
+            grouped={grouped} showMaker={showMaker} />)}
         </div>
       );
     }
@@ -535,7 +539,10 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
                       .replace('{end}', String(term.fullTermEndYear))}</p>}
                   </div>
                 </div>
-                {[...byMaker].map(([maker, pledges]) => {
+                {[...byMaker].sort(([, a], [, b]) =>
+                  (a[0].manifesto?.publishedOn ?? '').localeCompare(b[0].manifesto?.publishedOn ?? '')
+                  || a[0].pledgeMaker.name.localeCompare(b[0].pledgeMaker.name, locale)
+                ).map(([maker, pledges]) => {
                   const first = pledges[0];
                   const counts = new Map<string, number>();
                   for (const pledge of pledges) {
@@ -576,12 +583,12 @@ export function PledgeList({ records, parliamentaryTerms, messages, locale }: {
                     <section key={id} className="pledge-topic" aria-labelledby={topicHeadingId}
                       hidden={!topicRecords.some(({ pledge }) => matches.has(pledge.id))}>
                       <h3 id={topicHeadingId} tabIndex={-1}>{label}</h3>
-                      {ungrouped.length > 0 && renderRows(ungrouped, false)}
+                      {ungrouped.length > 0 && renderRows(ungrouped, false, byMaker.size > 1)}
                       {subtopics.map(([subtopicCode, group]) => (
                         <div key={subtopicCode} className="pledge-subtopic"
                           hidden={!group.records.some(({ pledge }) => matches.has(pledge.id))}>
                           <h4>{group.label}</h4>
-                          {renderRows(group.records, true)}
+                          {renderRows(group.records, true, byMaker.size > 1)}
                         </div>
                       ))}
                     </section>

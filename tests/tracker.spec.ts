@@ -59,18 +59,21 @@ test('combines available filters and shows status totals for each public electio
   await expect(results.getByRole('heading', { level: 2 })).toHaveText(electionHeadings);
   await expect(results.getByText('Parliament 15 · 2022–2027 if it serves a full term')).toBeVisible();
   const statusLabels = ['Fulfilled', 'In progress', 'Not started', 'Partially fulfilled', 'Unfulfilled'];
-  const statusSummary = (election: string) => results.getByRole('region', { name: new RegExp(`^${election}`) })
+  const manifestoSummary = (election: string, maker: string) => results.getByRole('region', { name: new RegExp(`^${election}`) })
+    .getByRole('group', { name: new RegExp(`^${maker} ·`) });
+  const statusSummary = (election: string, maker: string) => manifestoSummary(election, maker)
     .getByRole('list', { name: 'Pledges by status' }).getByRole('listitem');
-  const expectedStatusTotals = (election: string) => {
-    const records = pledges.filter(pledge => pledge.election === election);
+  const expectedStatusTotals = (election: string, maker: string) => {
+    const records = pledges.filter(pledge => pledge.election === election && pledge.pledgeMaker.name === maker);
     return statusLabels.flatMap(status => {
       const count = records.filter(pledge => pledge.status === status).length;
       const percent = new Intl.NumberFormat('en', { style: 'percent' });
       return count === 0 ? [] : [`${count} ${status} · ${percent.format(count / records.length)}`];
     });
   };
-  for (const election of new Set(pledges.map(pledge => pledge.election))) {
-    await expect(statusSummary(election)).toHaveText(expectedStatusTotals(election));
+  for (const manifesto of new Set(pledges.map(pledge => `${pledge.election}:${pledge.pledgeMaker.name}`))) {
+    const [election, maker] = manifesto.split(':');
+    await expect(statusSummary(election, maker)).toHaveText(expectedStatusTotals(election, maker));
   }
   const manifesto = results.getByRole('group', {
     name: `Pakatan Harapan · ${pledges.filter(pledge => pledge.election === 'GE15' && pledge.pledgedBy === 'ph').length} manifesto pledges`,
@@ -83,6 +86,8 @@ test('combines available filters and shows status totals for each public electio
   expect(statusCounts.reduce((total, count) => total + count, 0))
     .toBe(pledges.filter(pledge => pledge.election === 'GE15' && pledge.pledgedBy === 'ph').length);
   await expect(manifesto.getByText('Delivery under the Unity Government')).toHaveCount(0);
+  const padu = results.locator('#ge15-bn-enact-legal-protections-for-gig-workers');
+  await expect(padu.locator('summary')).toContainText('Barisan Nasional');
   await expect(results.getByRole('region', { name: 'Government Operations', exact: true })
     .getByText('Restore the Parliamentary Service Act')).toBeVisible();
 
@@ -96,7 +101,7 @@ test('combines available filters and shows status totals for each public electio
   await page.getByRole('combobox', { name: 'Status', exact: true }).selectOption('Fulfilled');
   await page.getByRole('searchbox', { name: 'Search pledges' }).fill('Restore the Parliamentary Service Act');
   await expect(page.getByText(/^Showing 1 of \d+ pledges$/)).toBeVisible();
-  await expect(statusSummary('GE15')).toHaveText(expectedStatusTotals('GE15'));
+  await expect(statusSummary('GE15', 'Pakatan Harapan')).toHaveText(expectedStatusTotals('GE15', 'Pakatan Harapan'));
   await expect(results.getByText('Restore the Parliamentary Service Act')).toBeVisible();
   await expect(results.getByRole('heading', { level: 3 })).toHaveText(['Government Operations']);
 
@@ -303,6 +308,43 @@ test('opens the evidence timeline and links to public sources', async ({ page })
   await expect(commencement.getByRole('link', { name: 'Bernama report (English)' })).toBeVisible();
   await expect(entries.first().getByRole('link', { name: 'Dewan Rakyat Hansard' }))
     .toHaveAttribute('href', 'https://hansard.parlimen.gov.my/hansard/dewan-rakyat/2026-11-02');
+});
+
+test('renders pledge citations as links and opens manifesto and evidence destinations', async ({ page }) => {
+  await page.goto('/');
+  const linksByPledge = await page.locator('.pledge-group-list > details').evaluateAll(rows =>
+    Object.fromEntries(rows.map(row => [row.id, Array.from(row.querySelectorAll('a[href]'), link =>
+      link.getAttribute('href'))])),
+  );
+  for (const pledge of pledges) {
+    const sourceLanguage = pledge.sources.some(source => source.language === 'en') ? 'en' : pledge.sources[0].language;
+    const manifestoUrls = pledge.sources.filter(source => source.language === sourceLanguage).map(source => source.url);
+    const evidenceUrls = Array.from(pledge.detail.matchAll(/\]\((https:\/\/[^\s)]+)\)/g), match => match[1]);
+    const supportingUrls = [
+      pledge.manifesto?.government?.sourceUrl,
+      pledge.coalitionContext?.source,
+      ...(pledge.recurringReview?.periods.map(period => period.source) ?? []),
+    ].filter(Boolean);
+    const expected = [...new Set([...manifestoUrls, ...evidenceUrls, ...supportingUrls])];
+    expect(linksByPledge[pledge.id], pledge.id).toEqual(expect.arrayContaining(expected));
+  }
+
+  const pledge = page.locator('#ge15-bn-enact-legal-protections-for-gig-workers');
+  await pledge.locator('summary').click();
+  const timeline = pledge.getByRole('region', { name: 'Timeline' });
+  for (const name of ['PADU · Offer 45 (Malay)', 'Federal Gazette · P.U. (B) 122/2026']) {
+    const link = timeline.getByRole('link', { name, exact: true });
+    const href = await link.getAttribute('href');
+    expect(href).toMatch(/^https:\/\//);
+    const destination = new URL(href!);
+    destination.hash = '';
+    await page.route(url => url.href === destination.href, route =>
+      route.fulfill({ contentType: 'text/html', body: '<p>Source destination</p>' }),
+    );
+    await link.click();
+    await expect(page).toHaveURL(href!);
+    await page.goBack();
+  }
 });
 
 test('sorts pre-election evidence and dated milestones in one timeline', async ({ page }) => {

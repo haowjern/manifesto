@@ -3,6 +3,7 @@
 The tracker starts with federal election manifestos. Budgets, laws and government announcements can provide evidence for an existing campaign pledge.
 
 - [GE15 · Pakatan Harapan](ge15-pakatan-harapan.md) records the full review of all 39 policy sections of the coalition's English manifesto. The checklist links to each pledge and explains how repeats and overlapping commitments were counted.
+- [GE15 · Barisan Nasional](ge15-barisan-nasional.md) maps all 99 numbered PADU offers to their tracker records and CAP categories.
 
 ## Preview the tracker
 

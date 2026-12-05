@@ -12,9 +12,18 @@ elections:
           name: Unity Government
           tookOfficeOn: '2022-11-24'
           sourceUrl: https://parlimen.gov.my/images/webuser/TITAH_YDPA/TITAH%20PARLIMEN%2015/BI%20TITAH%20DIRAJA%202023.pdf#page=17
+      bn:
+        publishedOn: '2022-11-07' # https://umno-online.my/2022/11/07/99-perancangan-amal-dan-usaha-padu-panduan-bn-kemudi-tanah-air/
+        government:
+          name: Unity Government
+          tookOfficeOn: '2022-11-24'
+          sourceUrl: https://parlimen.gov.my/images/webuser/TITAH_YDPA/TITAH%20PARLIMEN%2015/BI%20TITAH%20DIRAJA%202023.pdf#page=17
 pledgeMakers:
   ph:
     name: Pakatan Harapan
+    kind: coalition
+  bn:
+    name: Barisan Nasional
     kind: coalition
 cap:
   version: '1.1'
