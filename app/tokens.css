@@ -16,6 +16,7 @@
   --header-text-muted: #dbeafe;
   --flag-red: #cc0001;
   --flag-yellow: #ffcc00;
+  --flag-white: #fff;
 
   --status-neutral-surface: #eef2f6;
   --status-neutral-text: #334155;
@@ -23,7 +24,8 @@
   --status-success-highlight: #1e3a8a;
   --status-progress-highlight: var(--flag-yellow);
   --status-progress-accent: #935b00;
-  --status-missed-text: #792e22;
+  --status-partial-accent: #0f766e;
+  --status-missed-text: var(--flag-red);
 
   --font-body: system-ui, sans-serif;
   --font-heading: Georgia, serif;
