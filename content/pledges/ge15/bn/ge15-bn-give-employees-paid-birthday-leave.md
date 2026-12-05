@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-8.jpg
     language: ms
 manifestoReason: BN framed birthday leave as recognition of workers’ contributions.
+responsible: Ministry of Human Resources can propose a statutory entitlement and Parliament can legislate.
 deliveryTest: Workers have a general entitlement to paid leave on their own birthdays under employment rules in force.
 reviewProcess: Compare published employment legislation and Labour Department guidance on paid holidays, annual leave and other statutory leave. Distinguish an employer’s voluntary perk from a general entitlement.
 assessment:

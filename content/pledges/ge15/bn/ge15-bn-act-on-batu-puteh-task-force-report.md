@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 10 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-3.jpg
     language: ms
+responsible: Federal Cabinet and the agencies responsible for carrying out its decisions
 deliveryTest: The federal government takes a documented follow-up step responding to the special task force’s report on Batu Puteh and the former Attorney General’s book.
 reviewProcess: Trace the task force report and subsequent Cabinet decisions in the Royal Commission report, especially paragraphs 2.107–2.108. Check the parliamentary tabling record.
 assessment:

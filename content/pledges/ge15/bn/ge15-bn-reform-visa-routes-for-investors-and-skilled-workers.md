@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 63 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-13.jpg
     language: ms
+responsible: Ministry of Home Affairs and Immigration Department, with Parliament where changes to immigration law are needed
+manifestoReason: BN said the visa changes were intended to attract investors, skilled workers and other talent to live and work in Malaysia.
 deliveryTest: Multiple visa routes under revised immigration rules enable investors and highly skilled talent to stay or work in Malaysia, with pathways for the longer residence described by the manifesto.
 reviewProcess: Compare pre-GE15 investor and skilled-worker rules with current Immigration Department and MDEC eligibility, permitted activities and duration. Check whether the changes comprise wider legal reform or discrete passes.
 assessment:

@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 11 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-4.jpg
     language: ms
+responsible: Ministry of Defence, Malaysian Armed Forces and the Sabah and Sarawak governments
+manifestoReason: BN placed the security hubs in a plan to bring development in Sabah and Sarawak closer to the level of Peninsular Malaysia.
 deliveryTest: Government documents a new or substantially expanded national security role for both Sabah and Sarawak, with facilities operating in support of that role.
 reviewProcess: Check Defence Ministry project timelines and command responsibilities in each state. Distinguish work on facilities from the two states assuming new roles as national hubs.
 assessment:

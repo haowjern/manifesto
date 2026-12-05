@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 74 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-15.jpg
     language: ms
+responsible: Ministry of Transport, rail infrastructure agencies and operators
 deliveryTest: Modern rail services connect major cities through an integrated national network, with practical connections between lines serving them.
 reviewProcess: Check government route definitions, operational timetables, interchange arrangements and construction milestones. Identify cities still outside the operating integrated network.
 assessment:

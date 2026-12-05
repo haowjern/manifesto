@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-15.jpg
     language: ms
 deadline: By the end of 2025
+responsible: Federal and state governments through their income support, jobs and poverty reduction programmes
 deliveryTest: National measurements show zero households in hardcore poverty and zero in absolute poverty by the end of 2025.
 reviewProcess: Check the Department of Statistics household survey series for both poverty measures and look for evidence of any households remaining in either category after the deadline. Distinguish household survey counts from administrative registers.
 assessment:

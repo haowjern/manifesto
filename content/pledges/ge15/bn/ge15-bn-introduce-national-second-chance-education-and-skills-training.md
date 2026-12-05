@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 69 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-15.jpg
     language: ms
+responsible: Prisons Department, National Anti-Drugs Agency and other rehabilitation and skills training agencies
+manifestoReason: BN said the programme would give a second chance to people who had fallen through the cracks, including former prisoners and juvenile offenders.
 deliveryTest: A national guidance and skills programme operates for people seeking a second chance, including former prisoners, people recovering from addiction and young offenders.
 reviewProcess: Check agency enrolment, target group eligibility and national delivery locations for a programme serving the groups named in PADU.
 assessment:

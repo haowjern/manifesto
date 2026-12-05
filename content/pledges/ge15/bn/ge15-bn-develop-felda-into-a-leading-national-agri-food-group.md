@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 86 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-18.jpg
     language: ms
+responsible: FELDA, its federal oversight authorities and its operating companies
 deliveryTest: FELDA’s agri-food operations expand in a way that establishes a leading role on a documented national measure of production or market activity.
 reviewProcess: Compare FELDA and FGV annual results, agri-food activity and operating scale. Separate corporate ownership changes from outcomes in food production.
 assessment:

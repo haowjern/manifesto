@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 21 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
+manifestoReason: BN presented this offer as part of modernising education through the use of current technology.
 deliveryTest: Schools transition away from printed textbooks as the standard learning material under a nationwide policy.
 reviewProcess: Check the digital education policy, textbook procurement, school textbook lending rules and any transition timetable. Distinguish digital materials and pilots from discontinuation of printed textbooks.
 assessment:

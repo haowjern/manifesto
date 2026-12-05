@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
 manifestoReason: BN said vouchers could help address a shortage of places at public higher education institutions.
+responsible: Ministry of Higher Education and Ministry of Finance, with participating private institutions
 deliveryTest: The government funds private higher education places through tuition vouchers for students affected by insufficient public places.
 reviewProcess: Read voucher eligibility, redemption rules and funding records. Verify that vouchers pay for a private place or tuition rather than books.
 assessment:

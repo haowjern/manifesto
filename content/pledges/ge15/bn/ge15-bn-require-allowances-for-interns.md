@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-9.jpg
     language: ms
 manifestoReason: BN said a mandatory allowance would prevent interns from being exploited.
+responsible: The federal government can set rules in its own agencies. The Ministry of Human Resources and Parliament can establish a wider requirement for employers.
 deliveryTest: A binding rule requires employers to pay an allowance to interns across the private and public sectors.
 reviewProcess: Compare employment law, public-sector circulars and rules for private employers. Check which payments are statutory, and which depend on participation in an incentive programme.
 assessment:

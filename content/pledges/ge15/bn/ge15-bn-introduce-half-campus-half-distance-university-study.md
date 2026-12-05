@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
 manifestoReason: BN said a split between campus and distance learning could reduce study costs by up to half.
+responsible: Ministry of Higher Education and higher education institutions
 deliveryTest: Higher education institutions offer a flexible course model built around roughly equal campus and distance study, with evidence on costs students actually pay.
 reviewProcess: Compare hybrid learning guidelines, course schedules and comparable tuition and attendance costs. Check whether institutions implemented the proposed balance rather than simply permitting some online classes.
 assessment:

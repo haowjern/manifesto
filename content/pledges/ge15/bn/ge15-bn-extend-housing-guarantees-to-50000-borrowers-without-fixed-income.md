@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 51 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-10.jpg
     language: ms
+responsible: Ministry of Finance, Housing Credit Guarantee Corporation (SJKP) and participating lenders
+manifestoReason: BN said the guarantee would help people without a fixed income, such as e-hailing drivers, obtain housing loans.
 deliveryTest: At least 50,000 borrowers without fixed income receive government-backed home loan guarantees through SJKP.
 reviewProcess: Check guarantee approvals and recipient breakdowns from SJKP or the Finance Ministry. Count supported borrowers without fixed income separately from other home buyers and announced allocations.
 assessment:

@@ -11,6 +11,8 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-18.jpg
     language: ms
 type: recurring
+responsible: Federal agriculture and fisheries agencies and the rubber smallholder agencies that administer seasonal assistance
+manifestoReason: BN said stronger monsoon assistance would help protect recipients’ incomes during the season.
 deliveryTest: Monsoon assistance is strengthened from the pre-GE15 baseline for smallholders, paddy growers and fishers.
 reviewProcess: Compare payment amounts, timing and eligibility for each group by year. Distinguish seasonal assistance from general living allowances, insurance and normal subsidies.
 assessment:

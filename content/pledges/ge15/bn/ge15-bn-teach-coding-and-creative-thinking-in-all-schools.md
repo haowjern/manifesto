@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 17 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-6.jpg
     language: ms
+manifestoReason: BN presented these changes as part of modernising education with current technology and preparing schools for present-day needs.
 deliveryTest: Every school teaches coding and creative thinking as part of its school programme.
 reviewProcess: Compare assessment guides and school curriculum frameworks with implementation circulars and school adoption. Check whether coding reaches students throughout the country beyond elective or pilot provision.
 assessment:

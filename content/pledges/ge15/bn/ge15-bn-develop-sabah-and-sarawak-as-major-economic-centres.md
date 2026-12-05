@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 12 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-4.jpg
     language: ms
+responsible: Federal economic and investment agencies and the Sabah and Sarawak governments
+manifestoReason: BN placed this offer in a plan to bring development in Sabah and Sarawak closer to the level of Peninsular Malaysia.
 deliveryTest: Government initiatives materially expand the national economic role of Sabah and Sarawak, with a measurable rise in economic activity in both states.
 reviewProcess: Track state GDP, investment and operating economic initiatives over time. Document baseline conditions and separate approved investment from actual output. The manifesto gives no numerical threshold.
 assessment:

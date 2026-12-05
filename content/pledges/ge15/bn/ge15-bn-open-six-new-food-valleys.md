@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 52 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-11.jpg
     language: ms
+responsible: Ministry of Agriculture and Food Security, with state governments for land and development approvals
+manifestoReason: BN’s food section identified inadequate supply, heavy reliance on imports and costly, inefficient supply chains as problems it aimed to address.
 deliveryTest: Six distinct new food valleys open and are identified in government records with locations and operating status.
 reviewProcess: Check the Agriculture Ministry’s project lists and budgets for locations, tenant or grower activity and opening dates. Separate earlier production zones and proposals.
 assessment:

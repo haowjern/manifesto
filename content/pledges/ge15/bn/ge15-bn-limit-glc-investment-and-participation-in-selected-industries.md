@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-13.jpg
     language: ms
 manifestoReason: BN said limits were intended to keep government-linked companies from crowding out private firms.
+responsible: Ministry of Finance and other government shareholders, with the boards of affected companies
 deliveryTest: Binding government rules set sector-specific limits on government-linked company investment or participation.
 reviewProcess: Check Finance Ministry directives, investment rules and company disclosures for identified sectors, ceilings and effective dates.
 assessment:

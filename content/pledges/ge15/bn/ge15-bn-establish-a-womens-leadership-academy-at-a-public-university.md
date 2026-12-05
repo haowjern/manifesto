@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 82 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-17.jpg
     language: ms
+responsible: Ministry of Higher Education and the public university that would host the academy
+manifestoReason: BN said the academy would recognise the potential and contribution of women in leadership.
 deliveryTest: A public university establishes an operating academy for women’s leadership, with governance and a programme learners can access.
 reviewProcess: Check university establishment decisions and programme documentation. Trace where education is delivered and identify any new institution rather than a course hosted by an existing centre.
 assessment:

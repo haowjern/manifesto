@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 84 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-17.jpg
     language: ms
+responsible: Ministry of Finance, Inland Revenue Board and TalentCorp
+manifestoReason: BN presented the tax exemption as part of a set of measures to help women participate more fully in national development.
 deliveryTest: All women returning to work after a career break qualify for a full five-year income tax exemption under rules in force.
 reviewProcess: Compare the exemption orders, effective tax years and eligibility conditions with TalentCorp guidance. Distinguish incentives for employers from exemptions for individual workers.
 assessment:

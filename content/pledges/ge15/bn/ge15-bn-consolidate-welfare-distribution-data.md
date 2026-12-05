@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 64 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-14.jpg
     language: ms
+manifestoReason: BN said combining welfare data would make the distribution of aid more effective and transparent.
 deliveryTest: An operational government database integrates data from multiple agencies and supports identifying households for welfare and assistance programmes.
 reviewProcess: Read launch records, published counts of integrated datasets, and an agency statement about use for targeting benefits. Distinguish the government database from the campaign manifesto that shares its acronym.
 assessment:

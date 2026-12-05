@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 47 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-10.jpg
     language: ms
+responsible: Ministry of Defence and veterans’ agencies for military veterans, and the Ministry of Home Affairs and other agencies for their uniformed services
+manifestoReason: BN linked better welfare and access to jobs or entrepreneurship with a dignified retirement for veterans.
 deliveryTest: Government reviews and improves welfare schemes for veteran military, police and other uniformed personnel, with documented improved access to employment and entrepreneurship.
 reviewProcess: Check defence, police and other uniformed-service agency rules and placements. Compare updated welfare schemes and career transition records with pre-GE15 provision.
 assessment:

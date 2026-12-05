@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 96 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-20.jpg
     language: ms
+responsible: Ministry of Finance can set federal procurement rules, and procuring authorities can apply them. State governments can act on state projects.
+manifestoReason: BN included government project standards in its environmental plan to promote sustainable economic practices.
 deliveryTest: Government applies environmental, social and governance criteria across all public projects, with documented requirements and scope.
 reviewProcess: Read procurement rules and the scope of ESG directives. Compare selected green purchasing categories with the coverage of all government projects and all three ESG components.
 assessment:

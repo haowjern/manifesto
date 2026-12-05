@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 66 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-14.jpg
     language: ms
+responsible: Federal Cabinet
+manifestoReason: BN said the committee would resolve cases involving undocumented children and children born outside marriage, including barriers to education.
 deliveryTest: Cabinet establishes the INSANI committee, or an equivalent with the same remit, covering documentation and education for the two groups listed in PADU.
 reviewProcess: Check official Cabinet and parliamentary records for establishment, membership and terms of reference. Compare central and state bodies’ remits separately.
 assessment:

@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 16 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-6.jpg
     language: ms
+responsible: Ministry of Education and other public early childhood education providers
+manifestoReason: BN’s education section called for early and later education to be engaging, high quality and responsive to current needs.
 deliveryTest: A national change improves the curriculum or provision of early childhood education and is implemented after GE15.
 reviewProcess: Compare the standing preschool policy and national curriculum circulars. Confirm the change’s start and the groups it covers, including children in special education.
 assessment:

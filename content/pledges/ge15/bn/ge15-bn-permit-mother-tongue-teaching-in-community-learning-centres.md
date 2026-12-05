@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 20 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
+responsible: Ministry of Education, working with community learning centre operators in Sabah and Sarawak
+manifestoReason: BN said allowing children to learn in their mother tongue would give local culture a place in education.
 deliveryTest: Sabah and Sarawak both have documented policy permission for mother-tongue teaching in community learning centres.
 reviewProcess: Read centre registration rules, approved curricula and Education Ministry decisions in each state. Distinguish an existing community centre from new authorisation to use a specific language of instruction.
 assessment:

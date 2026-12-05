@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-3.jpg
     language: ms
 manifestoReason: BN said an independent commission could strengthen ethics and integrity in public institutions and society.
+responsible: Federal Cabinet can propose the commission and Parliament can establish it by law.
 deliveryTest: The Malaysian Institute of Integrity is converted into a legally independent commission with publicly defined powers and governance.
 reviewProcess: Compare annual reports with establishment legislation, legal form and the commission’s appointment and funding rules.
 assessment:

@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 8 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-3.jpg
     language: ms
+responsible: Parliament
 deliveryTest: Parliament establishes a standing or select committee with a mandate to review youth policy.
 reviewProcess: Check the official committee register, standing orders and Hansard for adoption, membership and a youth-policy review remit. Separate the Youth Parliament programme from a committee of Parliament.
 assessment:

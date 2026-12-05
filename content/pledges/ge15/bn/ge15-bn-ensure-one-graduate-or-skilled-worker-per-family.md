@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 37 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-9.jpg
     language: ms
+responsible: Federal education and skills agencies, state governments and participating education foundations
 deliveryTest: A funded programme is in operation to provide at least one graduate or skilled worker in each household, with government and education foundation participation.
 reviewProcess: Check the named programme decision, funding from each participant and household-level participation. Separate statistics on individual graduates from proof of one worker per household.
 assessment:

@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 81 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-16.jpg
     language: ms
+responsible: Federal Cabinet and Ministry of Higher Education
 deliveryTest: A legally established public university for women is listed and admitting students.
 reviewProcess: Check public higher education university listings, establishment orders and admissions records. Separate leadership programmes and women’s centres from a new university.
 assessment:

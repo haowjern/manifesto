@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 88 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-18.jpg
     language: ms
+responsible: Ministry of Rural and Regional Development, state governments and local authorities
+manifestoReason: BN said local knowledge and strengths could make rural economies more competitive and help make rural communities attractive places to live.
 deliveryTest: Strategic rural assets operate as clusters supporting multiple local industries such as agribusiness, tourism and rural enterprise.
 reviewProcess: Check programme and parliamentary records for sites, participating industries and operational activities. Separate tourism listings from the broader economic clusters.
 assessment:

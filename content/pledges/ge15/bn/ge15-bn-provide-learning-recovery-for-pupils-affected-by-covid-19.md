@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 18 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-6.jpg
     language: ms
+manifestoReason: BN said pupils who had fallen behind during the COVID-19 pandemic needed targeted support.
 deliveryTest: The Education Ministry implements targeted remedial support for pupils whose learning was disrupted by the pandemic.
 reviewProcess: Check Education Ministry parliamentary answers and programme circulars for implemented recovery classes, screenings and student eligibility.
 assessment:

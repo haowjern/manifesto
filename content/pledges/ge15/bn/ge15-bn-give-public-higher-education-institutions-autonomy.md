@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 27 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
+responsible: Ministry of Higher Education and Parliament for changes to university governance laws
 deliveryTest: Public higher education institutions gain institution-wide autonomy in enforceable governance rules, including control over their academic decisions.
 reviewProcess: Read the current university legislation and ministry proposals. Identify which powers over academic affairs, appointment and administration move out of ministerial control.
 assessment:

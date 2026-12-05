@@ -105,6 +105,9 @@ const recordSchema = z.strictObject({
   if ((value.assessment || value.recurringReview) && !value.reviewProcess) {
     context.addIssue({ code: 'custom', path: ['reviewProcess'], message: 'An assessed pledge needs a review process.' });
   }
+  if (value.assessment?.status && !value.responsible) {
+    context.addIssue({ code: 'custom', path: ['responsible'], message: 'A published pledge needs to identify who can act.' });
+  }
 });
 
 type Catalogue = z.infer<typeof catalogueSchema>;

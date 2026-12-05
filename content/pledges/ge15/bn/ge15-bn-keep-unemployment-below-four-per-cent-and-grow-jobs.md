@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-10.jpg
     language: ms
 type: recurring
+responsible: Federal and state governments can influence employment through economic, labour and investment policy. Employers make hiring decisions.
 deliveryTest: National unemployment stays below 4% over the term while national employment rises above the 2022 baseline.
 reviewProcess: Use the Department of Statistics annual Labour Force Survey and interim releases. Compare like-for-like employment counts, report unemployment percentages by period and note that national aggregates can mask local variation.
 assessment:

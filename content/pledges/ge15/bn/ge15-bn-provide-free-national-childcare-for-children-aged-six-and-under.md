@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-6.jpg
     language: ms
 manifestoReason: BN said free childcare would reduce a significant part of household living costs.
+responsible: Ministry of Education for early education. The Ministry of Women, Family and Community Development, other childcare authorities and providers can act on childcare provision.
 deliveryTest: Free childcare is available nationwide to all children aged six and under without income, provider or place-of-work exclusions that narrow the coverage.
 reviewProcess: Compare preschool and childcare rules, household eligibility, parent fees and provider coverage. Track changes to targeted subsidies separately from universal provision.
 assessment:

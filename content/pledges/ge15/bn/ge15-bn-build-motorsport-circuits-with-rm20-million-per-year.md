@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-9.jpg
     language: ms
 manifestoReason: BN wanted to give young people a designated place to take part in motor sports.
+responsible: Ministry of Youth and Sports, with funding and local approvals from the relevant authorities
 deliveryTest: Government makes RM20 million available annually for motorsport circuits and delivers new circuits using the funding.
 reviewProcess: Compare budget allocations, ministry receipt and spending records, project feasibility results and openings. Separate privately funded initiatives.
 assessment:

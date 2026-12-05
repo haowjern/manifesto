@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 17 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-6.jpg
     language: ms
+manifestoReason: BN presented these changes as part of modernising education with current technology and preparing schools for present-day needs.
 deliveryTest: Every school offers basic communication language learning in the community languages described in PADU, including Mandarin, Tamil, Iban, Kadazan and Dusun.
 reviewProcess: Compare school curriculum requirements with school-level availability, minimum class size and staffing. Verify whether offers are universal or conditional.
 assessment:

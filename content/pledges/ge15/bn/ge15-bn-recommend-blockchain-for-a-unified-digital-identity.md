@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 6 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-2.jpg
     language: ms
+responsible: Ministry of Digital and the agencies responsible for the identity systems it would connect
 deliveryTest: An official government recommendation identifies blockchain as the basis for interoperable identity across credentials such as identification, licences, insurance and payments.
 reviewProcess: Read digital identity proposals, technical pilots and government recommendations. Check whether they integrate multiple sectors or address only one use case.
 assessment:

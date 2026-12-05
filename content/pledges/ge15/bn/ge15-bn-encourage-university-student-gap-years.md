@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
 manifestoReason: BN said gap years could let students pursue personal interests and contribute to their communities.
+responsible: Ministry of Higher Education and participating universities
 deliveryTest: Public universities offer and actively promote structured gap years, including options for student interests or community service.
 reviewProcess: Compare the 2017 initiative with current university handbooks and later promotional or implementation evidence. Establish whether there are new places or activity during GE15.
 assessment:

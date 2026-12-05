@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 73 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-15.jpg
     language: ms
+responsible: Legal Aid Department and the federal legal affairs authorities, with Parliament for changes to the statutory scheme
 deliveryTest: Eligible people can receive publicly funded legal aid in the additional Syariah proceedings covered by the expansion.
 reviewProcess: Compare the Legal Aid and Public Defence Act 2026 schedule with the previous Legal Aid Act. Check Gazette commencement and the Legal Aid Department’s application criteria.
 assessment:

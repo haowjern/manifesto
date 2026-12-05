@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 44 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-9.jpg
     language: ms
+responsible: Ministry of Women, Family and Community Development and Department of Social Welfare, with the Ministry of Finance for funding
+manifestoReason: BN proposed the funding to improve the capacity of NGOs that operate care centres for older people and people with disabilities.
 deliveryTest: The government allocates RM105 million over five years to eligible NGOs running older persons’ and disability care centres.
 reviewProcess: Read the ministry’s grant documents, budget estimates and disbursements. Check the amounts, recurrent coverage and eligible facilities.
 assessment:

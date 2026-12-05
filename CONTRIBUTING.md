@@ -20,6 +20,9 @@ A maintainer reviews the source and records the reason for any rating change. Wh
 
 Give each indexed pledge a current `assessment.status` and a dated rationale explaining the evidence and any material limits.
 
+- **Who can act (`responsible`).** Required for published pledges. Name the institutions with authority to deliver the pledge. Where authority is shared, explain who can take each step.
+- **Why they pledged it (`manifestoReason`).** Add the reason when the original manifesto gives one. Attribute section-wide context as such. Leave the field blank if the manifesto gives no clear reason.
+
 ## Write the delivery test and review process
 
 - **What counts as delivery (`deliveryTest`).** State what would have to happen for the pledge to be fulfilled. Use the manifesto's wording to identify who it covers, what action or result it promises, and any stated target or deadline. If it promises to expand or improve an existing programme, specify what change would count. If it promises a result, name the result that needs to be observed. Leave the choice of policy open where the manifesto does.

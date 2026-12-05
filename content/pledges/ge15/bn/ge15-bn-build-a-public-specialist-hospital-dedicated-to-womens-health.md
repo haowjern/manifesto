@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 80 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-16.jpg
     language: ms
+responsible: Ministry of Health, with federal funding and infrastructure delivery agencies
 deliveryTest: A new public specialist hospital dedicated to women’s health is built and operating.
 reviewProcess: Check Health Ministry infrastructure plans, construction awards and hospital service profiles. Separate existing hospitals for women and children from the new HAWA hospital.
 assessment:

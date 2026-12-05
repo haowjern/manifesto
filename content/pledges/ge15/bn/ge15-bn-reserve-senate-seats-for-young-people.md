@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 7 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-3.jpg
     language: ms
+responsible: Parliament can legislate for a formal quota. Appointments and elections would follow the constitutional process.
 deliveryTest: The method for filling Dewan Negara seats includes a formal reservation for young people.
 reviewProcess: Check Article 45, any amendments and a published appointment instrument. Count reserved seats independently of the ages of senators appointed by existing routes.
 assessment:

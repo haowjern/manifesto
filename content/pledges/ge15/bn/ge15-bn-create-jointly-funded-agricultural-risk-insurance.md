@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 59 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-12.jpg
     language: ms
+manifestoReason: BN said the scheme would protect farmers from risks outside their control, such as weather and disease.
 deliveryTest: An agricultural protection scheme operates with contributions from government and participating farmers and covers specified weather or disease risks.
 reviewProcess: Check published policy terms, covered agricultural activities, contribution shares and enrolment. Compare the paddy takaful scheme with the promised scope and funding model.
 assessment:

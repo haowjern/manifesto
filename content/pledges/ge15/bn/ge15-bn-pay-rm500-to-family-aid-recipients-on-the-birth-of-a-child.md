@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 76 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-15.jpg
     language: ms
+responsible: Ministry of Finance and the agencies that administer federal household assistance
 deliveryTest: Eligible recipients of family cash aid receive a separate RM500 payment triggered by the birth of a child.
 reviewProcess: Check implementation and disbursement records for CahayaMata or an equivalent payment. Verify eligibility based on a new birth separately from household cash-aid rates.
 assessment:

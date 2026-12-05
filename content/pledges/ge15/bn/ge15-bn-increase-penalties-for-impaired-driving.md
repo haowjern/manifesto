@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 68 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-15.jpg
     language: ms
+responsible: Ministry of Transport can propose changes to the Road Transport Act and Parliament can amend it.
 deliveryTest: Post-GE15 changes increase statutory penalties for impaired driving involving alcohol or drugs.
 reviewProcess: Compare section 44 of the Road Transport Act before and after GE15. Check whether any subsequent proposal changed penalties in law and when the change took effect.
 assessment:

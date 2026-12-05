@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
 deadline: Within 18 months
+manifestoReason: BN’s education section called for schools to make use of current technology as part of modernising education.
 deliveryTest: Every school has both 5G and public Wi-Fi within 18 months of the government taking office.
 reviewProcess: Compare school-by-school coverage and access rules with the 18-month deadline. Fibre, satellite or general broadband statistics establish connectivity but do not alone establish both promised services.
 assessment:

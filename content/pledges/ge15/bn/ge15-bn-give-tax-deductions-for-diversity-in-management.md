@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 70 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-15.jpg
     language: ms
+responsible: Ministry of Finance and Inland Revenue Board
 deliveryTest: Businesses can claim a tax deduction based on having gender and ethnic diversity in management roles.
 reviewProcess: Check corporate tax orders, eligibility and operative claim forms. Identify whether eligibility depends on both characteristics at the management level.
 assessment:

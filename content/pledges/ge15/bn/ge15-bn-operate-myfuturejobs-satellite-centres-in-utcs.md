@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 42 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-9.jpg
     language: ms
+responsible: Social Security Organisation (PERKESO) and the operators of Urban Transformation Centres
+manifestoReason: BN said the centres would help match people looking for work with job openings.
 deliveryTest: MYFutureJobs satellites are open in Urban Transformation Centres and a national placement centre provides the promised job-matching service.
 reviewProcess: Check PERKESO location directories and service descriptions. Confirm UTC locations and verify the launch and remit of any national placement centre.
 assessment:

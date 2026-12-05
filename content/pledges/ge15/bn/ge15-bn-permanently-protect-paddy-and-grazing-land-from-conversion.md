@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 56 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-11.jpg
     language: ms
+responsible: State governments can gazette land. Federal agriculture and land authorities can coordinate with them.
+manifestoReason: BN said permanent protection would keep agricultural land from being converted to urban, industrial or residential use.
 deliveryTest: States gazette agricultural areas including paddy granaries and grazing land for permanent protection from conversion.
 reviewProcess: Check federal–state land decisions and state gazettes for protected boundaries, land uses and duration. Track permanent designation independently of routine monitoring.
 assessment:

@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 19 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-6.jpg
     language: ms
+responsible: Ministry of Education
+manifestoReason: BN’s education section called for modern education that is engaging, high quality and relevant to current needs.
 deliveryTest: National schools introduce a documented change that gives literature and the arts stronger curricular standing alongside science and technology.
 reviewProcess: Compare mandatory subjects, teaching hours and access to courses before and after GE15. Check whether any curriculum change expressly increases provision of literature or the arts.
 assessment:

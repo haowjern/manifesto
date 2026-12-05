@@ -11,6 +11,8 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-21.jpg
     language: ms
 type: recurring
+responsible: Federal Cabinet and Ministry of Foreign Affairs
+manifestoReason: BN’s foreign affairs section said it wanted Malaysia to be respected internationally and to develop its own soft power.
 deliveryTest: Malaysia continues to articulate and practice an independent and non-aligned foreign policy, with observable diplomatic activity in the priority areas during the term.
 reviewProcess: Compare the published diplomatic position with regional and multilateral records across the term. Track evidence of activity and any formal policy departure independently.
 assessment:

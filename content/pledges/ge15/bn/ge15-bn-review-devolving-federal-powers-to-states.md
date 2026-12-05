@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-2.jpg
     language: ms
 manifestoReason: BN said reviewing devolution could improve administration and strengthen relations between the federation and the states.
+responsible: Federal Cabinet and state governments. Parliament and state assemblies act where legislation is needed.
 deliveryTest: The federal government documents a review of transferring responsibilities to state governments and identifies powers considered for transfer.
 reviewProcess: Read federal budget and parliamentary updates and MA63 council records. Look for specific powers reviewed with state governments and distinguish review from the effective transfer of a power.
 assessment:

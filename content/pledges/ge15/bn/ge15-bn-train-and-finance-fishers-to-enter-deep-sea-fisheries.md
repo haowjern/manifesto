@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 89 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-18.jpg
     language: ms
+responsible: Department of Fisheries and Fisheries Development Authority of Malaysia (LKIM)
+manifestoReason: BN said the scheme would help fishers develop the skills and resources to enter deep-sea fisheries.
 deliveryTest: A scheme supports fishers entering deep-sea fisheries through both relevant accredited training and access to financing.
 reviewProcess: Check training eligibility, deep-sea programme objectives and finance awards. Distinguish general fisheries courses and lending from a scheme for entering deep-sea operations.
 assessment:

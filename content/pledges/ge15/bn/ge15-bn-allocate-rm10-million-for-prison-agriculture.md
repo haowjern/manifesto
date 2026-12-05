@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 69 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-15.jpg
     language: ms
+responsible: Ministry of Home Affairs and Prisons Department, with the Ministry of Finance for funding
 deliveryTest: Government makes the pledged RM10 million available for agricultural initiatives run through the prison system.
 reviewProcess: Check the Prisons Department and Home Ministry’s budget lines, named prison agriculture projects and actual allocation. Separate skills programme participation from agriculture funding.
 assessment:

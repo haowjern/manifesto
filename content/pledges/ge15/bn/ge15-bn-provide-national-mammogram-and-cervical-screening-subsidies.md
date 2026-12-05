@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-17.jpg
     language: ms
 type: recurring
+responsible: Ministry of Health and National Population and Family Development Board (LPPKN)
 deliveryTest: Eligible women across Malaysia can access subsidised mammograms and cervical cancer screenings under national schemes that are maintained during the current term.
 reviewProcess: Check LPPKN eligibility, clinic networks and yearly screenings. Establish which programmes already predated GE15 and distinguish continued service from increased access.
 assessment:

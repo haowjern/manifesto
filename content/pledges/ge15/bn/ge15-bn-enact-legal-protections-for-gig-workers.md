@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 45 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-9.jpg
     language: ms
+manifestoReason: BN said the law would protect the rights, income and welfare of gig workers, including e-hailing drivers and food delivery workers.
 deliveryTest: A dedicated law covering gig workers, including e-hailing drivers and delivery riders, takes effect with enforceable employment-related protections.
 reviewProcess: Check the scope of the Act, the commencement notice and the regulations for earnings, social protection and disputes.
 assessment:

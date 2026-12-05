@@ -11,6 +11,8 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-20.jpg
     language: ms
 deadline: By 2030
+responsible: Ministries of Transport and Finance, public transport operators, and agencies that procure official vehicles
+manifestoReason: BN included greener vehicles in its environmental plan for more sustainable economic activity and better preparation for climate impacts.
 deliveryTest: All public transport services and official vehicle fleets meet published environmental criteria by 2030.
 reviewProcess: Check the scope and criteria of government fleet orders and actual public transport fleet and service inventories. Separate electric vehicle orders from buses and cars in operation.
 assessment:

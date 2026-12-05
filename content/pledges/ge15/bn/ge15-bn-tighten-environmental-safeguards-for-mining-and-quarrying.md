@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 92 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-19.jpg
     language: ms
+responsible: Federal environmental and minerals authorities and state governments, which regulate land and licensing in their jurisdictions
+manifestoReason: BN said tighter rules would reduce pollution and make mining and quarrying more considerate of nearby communities.
 deliveryTest: New rules tighten environmental obligations for mining and quarrying and contain safeguards relevant to communities near those sites.
 reviewProcess: Compare environmental assessment and operating requirements, including rules specific to mines and quarries. Check Gazette commencement and the conditions imposed on project operators.
 assessment:

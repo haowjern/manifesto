@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 50 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-10.jpg
     language: ms
+responsible: Federal and state housing authorities and participating housing providers
+manifestoReason: BN said the housing measures would help people who should be able to own a home afford one.
 deliveryTest: New affordable homes become available and published supply and demand evidence shows that eligible households can obtain homes.
 reviewProcess: Compare completed and occupied units to eligible applicants and waitlists. Verify how approval figures, actual delivery and unmet demand are counted.
 assessment:

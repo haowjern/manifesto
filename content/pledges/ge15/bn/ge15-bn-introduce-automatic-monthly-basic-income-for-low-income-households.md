@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-1.jpg
     language: ms
 manifestoReason: BN proposed the income support as a way to eliminate absolute poverty and reduce cost-of-living pressure.
+responsible: Ministry of Finance and Inland Revenue Board
 deliveryTest: A monthly payment is credited automatically to every household with monthly income below RM2,208.
 reviewProcess: Trace STR and SARA eligibility, registration, credit frequency and whether payment is cash or restricted. Compare the resulting coverage with the manifesto’s fixed income threshold.
 assessment:

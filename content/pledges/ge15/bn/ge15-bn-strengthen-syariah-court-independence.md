@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 72 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-15.jpg
     language: ms
+responsible: State governments and state assemblies for state Syariah courts. Federal religious affairs authorities and Parliament can act within federal jurisdiction.
 deliveryTest: Legal and administrative changes strengthen institutional independence of Syariah courts in areas such as appointment, remuneration and judicial administration, with an explicit comparison to civil courts.
 reviewProcess: Read federal and state court laws and the ministerial review. Compare powers, appointments and safeguards for tenure and remuneration before and after reforms.
 assessment:

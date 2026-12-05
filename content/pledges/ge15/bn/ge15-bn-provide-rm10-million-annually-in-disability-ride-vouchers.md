@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-14.jpg
     language: ms
 type: recurring
+responsible: Federal welfare and transport authorities can set up the scheme, with Ministry of Finance funding and participating operators.
 deliveryTest: A funded nationwide voucher programme allocates RM10 million each year to subsidise e-hailing trips for people with disabilities.
 reviewProcess: Check transport and welfare agency voucher eligibility, budget lines and spending. Separate general accessibility measures and operator discounts from publicly funded e-hailing vouchers.
 assessment:

@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 14 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-5.jpg
     language: ms
+responsible: Ministry of Health, with federal funding and infrastructure delivery agencies
+manifestoReason: BN’s health section called for a higher-quality, more resilient system with adequate facilities and skilled staff.
 deliveryTest: New specialist hospital capacity opens, including facilities for the disciplines named in PADU, such as infectious disease and mental health.
 reviewProcess: Check Health Ministry construction and opening records and service lists. Establish which hospitals were already planned before GE15 and which specialty facilities entered service.
 assessment:

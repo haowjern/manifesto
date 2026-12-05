@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 79 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-16.jpg
     language: ms
+responsible: Amanah Ikhtiar Malaysia and its federal funding and oversight authorities
 deliveryTest: Amanah Ikhtiar Malaysia increases the support it provides for women through funded programme or eligibility changes during the term.
 reviewProcess: Compare Amanah Ikhtiar Malaysia’s funding and financing schemes against its preceding offer. Check programme launch, disbursements and eligibility.
 assessment:

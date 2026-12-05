@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 57 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-12.jpg
     language: ms
+responsible: Ministry of Agriculture and Food Security and the federal authorities that set and administer import rules
+manifestoReason: BN included this offer in a food plan aimed at tackling inadequate supply and costly, inefficient supply chains.
 deliveryTest: After GE15, the government removes remaining agri-food approved permit requirements in line with the promised scope, including applicable imports with no domestic production.
 reviewProcess: Compare product lists, Customs import orders and agriculture ministry guidance. Distinguish quota-based approved permits from biosecurity import permits and separate pre-GE15 measures.
 assessment:

@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 50 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-10.jpg
     language: ms
+responsible: Federal and state housing authorities and participating housing providers
+manifestoReason: BN said the housing measures would help people who should be able to own a home afford one.
 deliveryTest: New rent-to-own projects or units increase the availability of affordable housing to eligible applicants.
 reviewProcess: Compare rent-to-own listings and offer records with the pre-election baseline. Look for completed units and offers separately from proposed projects.
 assessment:

@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 49 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-10.jpg
     language: ms
+responsible: Local authorities and state governments, with federal housing support
 deliveryTest: Local authorities take a larger role in delivering additional affordable homes to buy or rent.
 reviewProcess: Compare council budget, completed units and rental openings in a cross-section of local authorities. Distinguish Kuala Lumpur delivery from changes across local government.
 assessment:

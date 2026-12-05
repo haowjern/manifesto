@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 60 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-13.jpg
     language: ms
+responsible: Ministry of Human Resources for employment rules and protections. The Ministry of Home Affairs and Immigration Department manage entry and work permissions.
+manifestoReason: BN placed the policy in a plan that aimed to improve how Malaysia manages its workforce from abroad.
 deliveryTest: A new foreign-worker policy operates with skills-based recruitment, corresponding wage rules and explicit worker protections.
 reviewProcess: Check labour and immigration policy, occupational skill requirements, rules on wages and safeguards separately. Verify that the changes are adopted and operate together.
 assessment:

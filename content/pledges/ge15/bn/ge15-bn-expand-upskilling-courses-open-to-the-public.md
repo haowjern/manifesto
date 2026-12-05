@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 40 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-9.jpg
     language: ms
+responsible: Federal skills and training agencies and public training institutions
 deliveryTest: Additional advanced or technical upskilling courses are accessible to the public during the term.
 reviewProcess: Check public registration portals and pre-GE15 availability. Identify at least one newly available course or public platform, separately from course attendance.
 assessment:

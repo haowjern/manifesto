@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-5.jpg
     language: ms
 manifestoReason: BN said more training opportunities would increase the number of medical specialists.
+responsible: Ministry of Health, training and accreditation bodies, and participating private hospitals
 deliveryTest: Private hospitals offer more recognised places for medical specialist and subspecialist training than they offered before GE15.
 reviewProcess: Compare accreditation and placement registers across years by hospital ownership and specialty. Verify a change in private placements independently of changes in public intakes.
 assessment:

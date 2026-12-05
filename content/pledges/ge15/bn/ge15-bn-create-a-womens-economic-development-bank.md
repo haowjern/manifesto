@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 79 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-16.jpg
     language: ms
+responsible: Federal finance and entrepreneurship authorities can propose the bank. Bank Negara Malaysia and the Ministry of Finance would have roles under the applicable licensing framework.
 deliveryTest: A distinct women’s economic development bank is legally established and can provide financing.
 reviewProcess: Check legislation, licensing and the financing institutions identified by the ministry. Distinguish a financing programme from the creation of a bank.
 assessment:

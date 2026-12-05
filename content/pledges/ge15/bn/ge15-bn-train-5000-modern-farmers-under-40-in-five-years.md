@@ -11,6 +11,8 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-11.jpg
     language: ms
 deadline: Within five years
+responsible: Ministry of Agriculture and Food Security, training providers and industry partners
+manifestoReason: BN proposed training young farmers as part of a food plan that aimed to address shortages and excessive reliance on imports.
 deliveryTest: A programme developed with industry trains at least 5,000 farmers below age 40 within five years.
 reviewProcess: Compare training completion records and participants’ ages with the target. Verify industry cooperation and separate trainees from people approved for grants.
 assessment:

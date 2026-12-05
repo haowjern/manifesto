@@ -94,5 +94,8 @@ test('requires a source and a dated assessment with a rationale', () => {
   };
   expect(() => parsePledge(markdown(assessed), file)).toThrow(/needs a review process/i);
   const reviewProcess = 'Check the Gazette for the commencement date.';
-  expect(parsePledge(markdown({ ...assessed, reviewProcess }), file).reviewProcess).toBe(reviewProcess);
+  expect(() => parsePledge(markdown({ ...assessed, reviewProcess }), file)).toThrow(/identify who can act/i);
+  const pledge = parsePledge(markdown({ ...assessed, reviewProcess, responsible: 'Parliament' }), file);
+  expect(pledge.reviewProcess).toBe(reviewProcess);
+  expect(pledge.manifestoReason).toBeUndefined();
 });

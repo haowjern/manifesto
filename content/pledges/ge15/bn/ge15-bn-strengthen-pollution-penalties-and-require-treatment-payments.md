@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 91 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-19.jpg
     language: ms
+responsible: Ministry of Natural Resources and Environmental Sustainability can propose reforms, Parliament can amend the law, and the Department of Environment can enforce it.
+manifestoReason: BN’s environmental section committed to curbing abuses that damage the environment for profit. This offer would make offenders pay towards treatment costs.
 deliveryTest: A stricter environmental law takes effect and provides the promised penalty linked to pollution treatment costs up to RM10 million.
 reviewProcess: Compare the Environmental Quality Act before and after amendment. Identify maximum fines, separate clean-up cost recovery provisions, and any specific treatment-cost penalty in force.
 assessment:

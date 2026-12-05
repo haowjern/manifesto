@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 36 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-9.jpg
     language: ms
+responsible: Ministries of Human Resources and Finance, with Parliament if legislation is needed
+manifestoReason: BN said the fund would help prevent sudden layoffs during economic crises or national emergencies.
 deliveryTest: An employment retention fund exists with government, employer and worker contributions and a mandate to prevent layoffs during crises.
 reviewProcess: Check legislation, contributions and payout triggers. Distinguish crisis job retention from unemployment insurance that pays after job loss.
 assessment:

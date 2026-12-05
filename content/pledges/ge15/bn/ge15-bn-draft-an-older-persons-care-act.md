@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-9.jpg
     language: ms
 manifestoReason: BN proposed a stronger care and protection system as Malaysia’s population ages.
+responsible: Ministry of Women, Family and Community Development can draft the bill. Parliament can enact it.
 deliveryTest: The government completes a draft law addressing older people’s care and protection and makes it available for formal consideration.
 reviewProcess: Check ministerial answers, consultation drafts and the bill register. Record drafting, tabling and commencement as distinct steps.
 assessment:

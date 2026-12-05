@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 83 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-17.jpg
     language: ms
+responsible: Federal Cabinet and the ministries responsible for entrepreneurship and women’s economic participation
 deliveryTest: A distinct women’s economic development corporation is legally established with an operating mandate and budget.
 reviewProcess: Check legislation, official body registers and the delivery agencies named in government financing programmes. Separate new corporations from new products at existing institutions.
 assessment:

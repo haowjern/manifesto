@@ -11,6 +11,7 @@ sources:
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
 manifestoReason: BN wanted more Quran memorizers to graduate in professional disciplines.
+responsible: Federal Cabinet, Department of Islamic Development Malaysia (JAKIM) and Ministry of Higher Education
 deliveryTest: Darul Quran obtains legal status as a university in its own right.
 reviewProcess: Check the government’s decision, any establishment order, and JAKIM or higher education ministry listings. Distinguish degree pathways offered by partner universities from Darul Quran’s own legal status.
 assessment:

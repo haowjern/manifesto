@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 23 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
+responsible: Ministry of Education and Education Service Commission
+manifestoReason: BN wanted to make teaching a first-choice profession with higher prestige.
 deliveryTest: A special entry scheme is open for high-performing teaching candidates, and the official number of expert teachers rises by 10% from a documented baseline.
 reviewProcess: Compare recruitment schemes and the annual count of designated expert teachers. Separate general recruitment and promotion adverts from the specific intake channel and realised staffing increase.
 assessment:

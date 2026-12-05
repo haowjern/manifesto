@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 55 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-11.jpg
     language: ms
+responsible: Ministry of Agriculture and Food Security, its implementing agencies and participating producers
+manifestoReason: BN placed wider use of farming technology in a plan to address food shortages, import dependence and inefficient supply chains.
 deliveryTest: Precision agriculture and connected equipment are deployed in rural production beyond isolated pilots.
 reviewProcess: Check the ministry’s project directory and agency reports for number of farms, locations and deployment dates. Separate available programmes from uptake by producers.
 assessment:

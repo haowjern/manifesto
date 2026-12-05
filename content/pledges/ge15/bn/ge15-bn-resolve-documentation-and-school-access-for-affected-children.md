@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 66 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-14.jpg
     language: ms
+responsible: Ministry of Home Affairs and National Registration Department for documentation. The Ministry of Education can address school access.
 deliveryTest: Children without documentation and children born outside marriage have workable resolution routes and access to education, with countrywide coverage.
 reviewProcess: Review Home and Education Ministry records for case processing, admissions rules, remaining cases and region-by-region coverage. Track any INSANI Cabinet committee separately.
 assessment:

@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 21 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-7.jpg
     language: ms
+manifestoReason: BN presented this offer as part of modernising education through the use of current technology.
 deliveryTest: Every pupil from a B40 household is eligible for a free laptop and distribution records show rollout across that population.
 reviewProcess: Read device programme eligibility and delivery records. Separate individually issued laptops from loans, school lab equipment, tablets for higher education and earlier schemes.
 assessment:

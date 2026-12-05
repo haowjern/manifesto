@@ -10,6 +10,7 @@ sources:
     label: PADU · Offer 95 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-20.jpg
     language: ms
+responsible: Federal Cabinet and Ministry of Finance can establish and fund the scheme, with environmental and disaster management authorities.
 deliveryTest: A dedicated public fund exists to pay assistance or compensation to people affected by disasters caused by environmental pollution.
 reviewProcess: Check establishment and disbursement records for the fund and eligibility for pollution victims. Distinguish clean-up cost recovery and general disaster relief.
 assessment:

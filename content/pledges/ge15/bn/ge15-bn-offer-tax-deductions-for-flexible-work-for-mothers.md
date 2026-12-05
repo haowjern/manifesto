@@ -10,6 +10,8 @@ sources:
     label: PADU · Offer 78 (Malay)
     url: https://ecentral.my/wp-content/uploads/2022/11/padu-bn-16.jpg
     language: ms
+responsible: Ministry of Finance can set the tax incentive. Inland Revenue Board and TalentCorp can administer claims and eligibility.
+manifestoReason: BN placed this offer in a set of measures intended to help women participate more fully in national development.
 deliveryTest: Employers introducing flexible hours for working mothers can claim a tax deduction under published rules in force.
 reviewProcess: Check the Finance Ministry proposal, Gazette orders, TalentCorp approval rules and operative claim guidance. Confirm that flexible hours arrangements and working mothers are covered.
 assessment:
